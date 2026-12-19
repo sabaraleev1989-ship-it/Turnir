@@ -98,18 +98,35 @@
       white-space: nowrap; display: inline-block; margin-left: 0.35rem;
     }
 
+    .status-group {
+      display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center;
+    }
+
     .online-status {
       display: flex; align-items: center; gap: 0.4rem;
-      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px;
-      padding: 0.35rem 0.7rem; border-radius: 2rem;
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+      padding: 0.35rem 0.65rem; border-radius: 2rem;
       background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08);
     }
 
     .online-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b7280; box-shadow: 0 0 8px rgba(107,114,128,0.6); }
-    .online-status.is-online .online-dot { background: #22c55e; box-shadow: 0 0 10px #22c55e; }
+    .online-status.is-online .online-dot { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation: blink 1.6s infinite; }
     .online-status.is-online { color: #22c55e; border-color: rgba(34,197,94,0.35); }
     .online-status.is-offline .online-dot { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
     .online-status.is-offline { color: #f59e0b; border-color: rgba(245,158,11,0.35); }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .viewers-badge {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+      padding: 0.35rem 0.65rem; border-radius: 2rem;
+      background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08);
+      color: #b8c4b0;
+    }
 
     .role-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; flex-wrap: wrap;
@@ -239,14 +256,13 @@
       padding: 0.4rem 0.15rem; outline: none; transition: 0.2s;
     }
     .score-input:focus { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.3); }
-    .score-input:disabled { opacity: 0.85; cursor: not-allowed; }
+    .score-input:disabled { opacity: 0.7; cursor: not-allowed; }
 
     .match-vs {
       text-align: center; color: #dc2626; font-weight: 900;
       font-size: 0.78rem; letter-spacing: 1.5px; padding: 0.05rem 0;
     }
 
-    /* Таблица */
     .standings-table {
       width: 100%; border-collapse: separate; border-spacing: 0 0.35rem; font-size: 0.8rem;
     }
@@ -299,6 +315,24 @@
     }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
+    .local-mode-banner {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: #fbbf24;
+      padding: 0.6rem 0.9rem;
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .local-mode-banner code {
+      background: rgba(0,0,0,0.4);
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.3rem;
+      color: #fde68a;
+      font-size: 0.72rem;
+    }
+
     @media (max-width: 750px) {
       .glass-panel { padding: 1rem 0.75rem 1.3rem; border-radius: 1.3rem; }
       h1 { font-size: 1.15rem; }
@@ -322,10 +356,20 @@
         <div class="brand-sub">CQB · Круговая система · Онлайн-турнир</div>
       </div>
     </div>
-    <div class="online-status" id="onlineStatus">
-      <span class="online-dot"></span>
-      <span id="onlineText">Подключение…</span>
+    <div class="status-group">
+      <div class="viewers-badge" id="viewersBadge" title="Зрителей онлайн">
+        👁 <span id="viewersCount">1</span>
+      </div>
+      <div class="online-status" id="onlineStatus">
+        <span class="online-dot"></span>
+        <span id="onlineText">Подключение…</span>
+      </div>
     </div>
+  </div>
+
+  <div id="localModeBanner" class="local-mode-banner" style="display:none;">
+    ⚠️ <strong>Демо-режим.</strong> Firebase не настроен — данные видны только вам.
+    Чтобы зрители видели результаты онлайн, подставьте свой <code>firebaseConfig</code> (инструкция ниже).
   </div>
 
   <div class="role-banner">
@@ -333,7 +377,7 @@
     <button class="btn btn-outline" id="toggleAdminBtn" style="padding:0.45rem 0.9rem; font-size:0.7rem;">🔑 Войти как админ</button>
   </div>
 
-  <div class="admin-panel" id="adminPanel">
+  <div class="admin-panel hidden" id="adminPanel">
     <div class="team-list-editor">
       <input type="text" id="newTeamNameInput" placeholder="Название отряда" maxlength="30" />
       <button class="btn" id="addTeamBtn">➕ В бой</button>
@@ -373,8 +417,13 @@
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-  import { getDatabase, ref, onValue, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+  import {
+    getDatabase, ref, onValue, set, onDisconnect, serverTimestamp, runTransaction
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
+  // ================== КОНФИГ ==================
+  // ⚠️ ЗАМЕНИТЕ НА СВОЙ FIREBASE КОНФИГ!
+  // Инструкция — под кодом.
   const firebaseConfig = {
     apiKey: "AIzaSyBq2X9m8y7pXq3vY6nH1sK4wL2tR5uV8wZ",
     authDomain: "sochi-pulse-strikeball.firebaseapp.com",
@@ -386,14 +435,19 @@
   };
 
   const ROOM_ID = "sochi-pulse-cqb-2026";
+  const ADMIN_PASSWORD = "сочи2026"; // проверка через normalize → регистр не важен
 
+  // ================== СОСТОЯНИЕ ==================
   const MIN_TEAMS = 2;
   const MAX_TEAMS = 10;
   let teamNames = [];
-  let scores = {}; // "a|b" -> { a: раунды A, b: раунды B }
+  let scores = {};
   let isAdmin = false;
   let db = null;
+  let connectedToFirebase = false;
+  let myViewerId = 'viewer-' + Math.random().toString(36).slice(2, 10);
 
+  // DOM
   const teamCountDisplay = document.getElementById('teamCountDisplay');
   const newTeamNameInput = document.getElementById('newTeamNameInput');
   const addTeamBtn = document.getElementById('addTeamBtn');
@@ -409,15 +463,22 @@
   const toggleAdminBtn = document.getElementById('toggleAdminBtn');
   const adminPanel = document.getElementById('adminPanel');
   const toastEl = document.getElementById('toast');
+  const viewersCount = document.getElementById('viewersCount');
+  const localModeBanner = document.getElementById('localModeBanner');
 
+  // ================== УТИЛИТЫ ==================
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
-    setTimeout(() => toastEl.classList.remove('show'), 2200);
+    setTimeout(() => toastEl.classList.remove('show'), 2400);
   }
 
   function escapeHtml(text) {
     return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function normalizePassword(s) {
+    return String(s).toLowerCase().replace(/\s+/g, '').replace(/ё/g, 'е');
   }
 
   function matchKey(a, b) { return a < b ? `${a}|${b}` : `${b}|${a}`; }
@@ -429,63 +490,141 @@
     else { onlineStatus.classList.add('is-offline'); onlineText.textContent = 'Офлайн'; }
   }
 
+  // ================== FIREBASE ==================
   function initFirebase() {
     try {
+      // Проверка на демо-конфиг
+      const isDemoConfig = firebaseConfig.apiKey.startsWith('AIzaSyBq2X9m8') ||
+                           firebaseConfig.projectId === 'sochi-pulse-strikeball';
+
       const app = initializeApp(firebaseConfig);
       db = getDatabase(app);
+
       const stateRef = ref(db, `tournaments/${ROOM_ID}`);
+      const viewersRef = ref(db, `tournaments/${ROOM_ID}/viewers`);
+
+      // Подписка на состояние
       onValue(stateRef, (snap) => {
+        connectedToFirebase = true;
         setOnlineStatus(true);
+        localModeBanner.style.display = 'none';
+
         const data = snap.val();
         if (data) {
           teamNames = Array.isArray(data.teams) ? data.teams : (data.teams ? Object.values(data.teams) : []);
           scores = data.scores || {};
+          const viewersMap = data.viewers || {};
+          const activeViewers = Object.values(viewersMap).filter(v => {
+            return v && v.timestamp && (Date.now() - v.timestamp < 60000);
+          }).length;
+          viewersCount.textContent = Math.max(1, activeViewers);
         } else {
           teamNames = [];
           scores = {};
+          viewersCount.textContent = '1';
         }
         renderAll();
       }, (err) => {
-        console.error('Firebase error:', err);
+        console.warn('Firebase read error:', err);
+        connectedToFirebase = false;
         setOnlineStatus(false);
+        localModeBanner.style.display = 'block';
         showToast('Нет связи с сервером. Работа офлайн.');
       });
+
+      // Регистрация зрителя
+      const meRef = ref(db, `tournaments/${ROOM_ID}/viewers/${myViewerId}`);
+      set(meRef, { timestamp: Date.now() });
+      onDisconnect(meRef).remove();
+
+      // Обновляем метку времени зрителя каждые 20 сек
+      setInterval(() => {
+        if (db) {
+          set(meRef, { timestamp: Date.now() }).catch(() => {});
+        }
+      }, 20000);
+
+      // Отметка при уходе со страницы
+      window.addEventListener('beforeunload', () => {
+        if (db) {
+          set(meRef, null).catch(() => {});
+        }
+      });
+
+      if (isDemoConfig) {
+        // Даже если конфиг демо — попробуем, но предупредим
+        setTimeout(() => {
+          if (!connectedToFirebase) {
+            localModeBanner.style.display = 'block';
+          }
+        }, 4000);
+      }
     } catch (e) {
       console.error(e);
       setOnlineStatus(false);
-      showToast('Ошибка подключения Firebase');
+      localModeBanner.style.display = 'block';
     }
   }
 
   async function saveState() {
-    if (!db || !isAdmin) return;
+    if (!db) return;
     try {
-      await set(ref(db, `tournaments/${ROOM_ID}`), {
-        teams: teamNames,
-        scores: scores,
-        updatedAt: Date.now()
+      await runTransaction(ref(db, `tournaments/${ROOM_ID}`), (current) => {
+        const base = current || {};
+        base.teams = teamNames;
+        base.scores = scores;
+        base.updatedAt = Date.now();
+        base.viewers = base.viewers || {};
+        return base;
       });
     } catch (e) {
       console.error('Save error:', e);
-      showToast('Не удалось сохранить');
+      // Fallback: сохраним локально
+      try {
+        localStorage.setItem('sochi-pulse-cqb-state', JSON.stringify({ teamNames, scores }));
+      } catch (_) {}
+      showToast('Не удалось сохранить онлайн');
     }
   }
 
   let saveTimer = null;
   function saveStateDebounced() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveState, 450);
+    saveTimer = setTimeout(saveState, 400);
   }
 
+  // Локальное сохранение (для демо-режима)
+  function saveLocal() {
+    try {
+      localStorage.setItem('sochi-pulse-cqb-state', JSON.stringify({ teamNames, scores }));
+    } catch (_) {}
+  }
+  function loadLocal() {
+    try {
+      const raw = localStorage.getItem('sochi-pulse-cqb-state');
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (data.teamNames) teamNames = data.teamNames;
+        if (data.scores) scores = data.scores;
+      }
+    } catch (_) {}
+  }
+
+  // ================== РОЛИ ==================
   function setAdmin(v) {
     isAdmin = v;
     adminPanel.classList.toggle('hidden', !isAdmin);
     toggleAdminBtn.textContent = isAdmin ? '👤 Выйти из админа' : '🔑 Войти как админ';
     if (isAdmin) roleText.innerHTML = '<strong>Режим администратора</strong> · вы управляете отрядами и раундами';
-    else roleText.innerHTML = 'Режим просмотра · только смотрите результаты. <strong>Только админ может менять счёт.</strong>';
+    else roleText.innerHTML = 'Режим просмотра · вы видите результаты онлайн. <strong>Только админ может менять счёт.</strong>';
     renderAll();
   }
 
+  function checkAdminPassword(input) {
+    return normalizePassword(input) === normalizePassword(ADMIN_PASSWORD);
+  }
+
+  // ================== ЛОГИКА ==================
   function generateMatches(names) {
     const matches = [];
     const n = names.length;
@@ -502,7 +641,6 @@
     return a < b ? { a: s.a, b: s.b } : { a: s.b, b: s.a };
   }
 
-  // CQB-таблица: И, В, Н, П, Р (раунды забитые:пропущенные), Р±, Очки
   function calculateStandings(names) {
     const stats = new Map();
     names.forEach(name => stats.set(name, {
@@ -529,7 +667,6 @@
     const list = Array.from(stats.values());
     list.forEach(s => { s.roundDiff = s.roundsFor - s.roundsAgainst; });
 
-    // Сортировка CQB: очки → разница раундов → выигранные раунды → победы → имя
     list.sort((x, y) => {
       if (y.pts !== x.pts) return y.pts - x.pts;
       if (y.roundDiff !== x.roundDiff) return y.roundDiff - x.roundDiff;
@@ -540,6 +677,7 @@
     return list;
   }
 
+  // ================== РЕНДЕР ==================
   function renderAll() {
     teamCountDisplay.textContent = teamNames.length;
     renderTeamChips();
@@ -685,15 +823,8 @@
       <table class="standings-table">
         <thead>
           <tr>
-            <th>#</th>
-            <th>Отряд</th>
-            <th>И</th>
-            <th>В</th>
-            <th>Н</th>
-            <th>П</th>
-            <th>Раунды</th>
-            <th>Р±</th>
-            <th>Очки</th>
+            <th>#</th><th>Отряд</th><th>И</th><th>В</th><th>Н</th><th>П</th>
+            <th>Раунды</th><th>Р±</th><th>Очки</th>
           </tr>
         </thead>
         <tbody>${top.map((s, i) => renderRow(s, i)).join('')}</tbody>
@@ -708,6 +839,7 @@
     standingsContainer.innerHTML = html;
   }
 
+  // ================== ДЕЙСТВИЯ АДМИНА ==================
   function addTeam() {
     if (!isAdmin) return;
     const raw = newTeamNameInput.value.trim();
@@ -716,7 +848,7 @@
     if (teamNames.some(t => t.toLowerCase() === raw.toLowerCase())) { showToast('Такой отряд уже есть'); return; }
     teamNames.push(raw);
     newTeamNameInput.value = '';
-    saveState();
+    saveState(); saveLocal();
     renderAll();
     showToast('Отряд добавлен');
   }
@@ -724,9 +856,8 @@
   function clearTeams() {
     if (!isAdmin || !teamNames.length) return;
     if (!confirm('Расформировать все отряды и очистить результаты?')) return;
-    teamNames = [];
-    scores = {};
-    saveState();
+    teamNames = []; scores = {};
+    saveState(); saveLocal();
     renderAll();
   }
 
@@ -738,7 +869,7 @@
       [teamNames[i], teamNames[j]] = [teamNames[j], teamNames[i]];
     }
     scores = {};
-    saveState();
+    saveState(); saveLocal();
     renderAll();
     showToast('Жеребьёвка проведена');
   }
@@ -746,22 +877,25 @@
   function resetScores() {
     if (!isAdmin) return;
     scores = {};
-    saveState();
+    saveState(); saveLocal();
     renderAll();
     showToast('Счёт сброшен');
   }
 
+  // ================== СОБЫТИЯ ==================
   toggleAdminBtn.addEventListener('click', () => {
     if (!isAdmin) {
       const pwd = prompt('Введите пароль администратора:');
-      if (pwd === 'scorpion2026') {
+      if (pwd === null) return;
+      if (checkAdminPassword(pwd)) {
         setAdmin(true);
         showToast('Добро пожаловать, админ');
-      } else if (pwd !== null) {
+      } else {
         showToast('Неверный пароль');
       }
     } else {
       setAdmin(false);
+      showToast('Вы вышли из админа');
     }
   });
 
@@ -771,8 +905,11 @@
   resetScoresBtn.addEventListener('click', resetScores);
   clearTeamsBtn.addEventListener('click', clearTeams);
 
+  // ================== СТАРТ ==================
+  loadLocal();
   setAdmin(false);
   initFirebase();
+  renderAll();
 </script>
 </body>
 </html>
