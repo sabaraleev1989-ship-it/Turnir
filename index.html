@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0, viewport-fit=cover">
-  <title>Страйкбол Сочи Пульс · CQB · СК Скорпион</title>
+  <title>Страйкбол Сочи Пульс · CQB 2×5 · СК Скорпион</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -131,6 +131,15 @@
     .role-banner .role-text { color: #d7e0d2; font-weight: 500; }
     .role-banner strong { color: #eab308; }
 
+    .reglament-info {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(234, 179, 8, 0.15);
+      border-radius: 1rem; padding: 0.7rem 0.9rem;
+      font-size: 0.72rem; color: #b8c4b0;
+    }
+    .reglament-info span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    .reglament-info strong { color: #eab308; }
+
     .admin-panel {
       display: flex; flex-direction: column; gap: 0.9rem;
       background: rgba(234, 179, 8, 0.05); border: 1px solid rgba(234, 179, 8, 0.15);
@@ -201,7 +210,7 @@
     .section-hint { font-size: 0.68rem; color: #8b9a84; font-weight: 500; letter-spacing: 0.3px; text-transform: none; }
 
     .matches-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.7rem;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 0.7rem;
     }
 
     .match-card {
@@ -233,10 +242,20 @@
 
     .match-body { display: flex; flex-direction: column; gap: 0.45rem; }
 
+    .round-row {
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .round-label {
+      width: 54px; flex: 0 0 54px;
+      font-size: 0.68rem; font-weight: 800; color: #9ca98f;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
     .team-row {
       display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
       background: #0c110c; border-radius: 0.8rem; padding: 0.4rem 0.55rem;
       border: 1px solid rgba(255, 255, 255, 0.06); min-height: 42px;
+      flex: 1 1 auto;
     }
     .team-row .team-label {
       flex: 1 1 auto; min-width: 0; color: #e8ede6;
@@ -255,7 +274,32 @@
 
     .match-vs {
       text-align: center; color: #dc2626; font-weight: 900;
-      font-size: 0.78rem; letter-spacing: 1.5px; padding: 0.05rem 0;
+      font-size: 0.72rem; letter-spacing: 1px; padding: 0.05rem 0;
+    }
+
+    .match-result-line {
+      display: flex; justify-content: space-between; align-items: center;
+      background: rgba(234, 179, 8, 0.08); border-radius: 0.6rem;
+      padding: 0.3rem 0.6rem; font-size: 0.72rem; font-weight: 700;
+      color: #eab308;
+    }
+    .match-result-line .pts {
+      color: #22c55e;
+    }
+
+    /* Плей-офф */
+    .playoff-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0.8rem;
+    }
+    .playoff-card {
+      background: linear-gradient(150deg, rgba(40, 30, 10, 0.9), rgba(25, 20, 10, 0.95));
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      border-radius: 1rem; padding: 0.8rem;
+      display: flex; flex-direction: column; gap: 0.5rem;
+    }
+    .playoff-card h4 {
+      font-size: 0.82rem; color: #eab308; text-transform: uppercase;
+      letter-spacing: 1px; margin-bottom: 0.2rem;
     }
 
     .standings-table {
@@ -330,7 +374,7 @@
       <div class="brand-logo">🎯</div>
       <div class="brand-text">
         <h1>СТРАЙКБОЛ СОЧИ ПУЛЬС <span class="badge" id="teamCountDisplay">0</span></h1>
-        <div class="brand-sub">CQB · Круговая система · Онлайн-турнир</div>
+        <div class="brand-sub">CQB · 2 раунда × 5 мин · Круговой + плей-офф</div>
       </div>
     </div>
     <div class="status-group">
@@ -342,6 +386,12 @@
         <span id="onlineText">Подключение…</span>
       </div>
     </div>
+  </div>
+
+  <div class="reglament-info">
+    <span><strong>Формат:</strong> 2 раунда × 5 мин (смена сторон)</span>
+    <span><strong>Раунд:</strong> больше оставшихся игроков (3:2, 0:5, 2:2)</span>
+    <span><strong>Матч:</strong> победа = 3 очка, ничья = 1 очко</span>
   </div>
 
   <div class="role-banner">
@@ -363,9 +413,17 @@
   <div class="section">
     <div class="section-title">
       ⚔️ Боевые выходы · каждый с каждым
-      <span class="section-hint">Счёт = выигранные раунды/захваты</span>
+      <span class="section-hint">В протокол — оставшиеся игроки (3:2, 0:5, 2:2)</span>
     </div>
     <div class="matches-grid" id="matchesGrid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      🏆 Плей-офф · финалы
+      <span class="section-hint">Формируется после кругового этапа</span>
+    </div>
+    <div class="playoff-grid" id="playoffGrid"></div>
   </div>
 
   <div class="section">
@@ -377,7 +435,7 @@
   </div>
 
   <div class="footer">
-    <div>💡 CQB: победа в выходе = 3 очка, ничья = 1 очко. Раунды — дополнительный тай-брейкер.</div>
+    <div>💡 Регламент: 2 раунда × 5 мин, смена сторон. Раунд — кто больше оставил игроков. Матч — кто выиграл больше раундов.</div>
     <div class="footer-credit">
       <span class="scorpion">🦂</span>
       Создатель приложения: <strong>СК «Скорпион»</strong>
@@ -409,7 +467,8 @@
   const MIN_TEAMS = 2;
   const MAX_TEAMS = 10;
   let teamNames = [];
-  let scores = {};
+  let scores = {}; // "a|b" -> { r1a, r1b, r2a, r2b }
+  let playoff = {}; // { final: {...}, third: {...} }
   let isAdmin = false;
   let db = null;
   let myViewerId = 'viewer-' + Math.random().toString(36).slice(2, 10);
@@ -422,6 +481,7 @@
   const clearTeamsBtn = document.getElementById('clearTeamsBtn');
   const teamChipsContainer = document.getElementById('teamChipsContainer');
   const matchesGrid = document.getElementById('matchesGrid');
+  const playoffGrid = document.getElementById('playoffGrid');
   const standingsContainer = document.getElementById('standingsContainer');
   const onlineStatus = document.getElementById('onlineStatus');
   const onlineText = document.getElementById('onlineText');
@@ -467,6 +527,7 @@
         if (data) {
           teamNames = Array.isArray(data.teams) ? data.teams : (data.teams ? Object.values(data.teams) : []);
           scores = data.scores || {};
+          playoff = data.playoff || {};
           const viewersMap = data.viewers || {};
           const activeViewers = Object.values(viewersMap).filter(v => {
             return v && v.timestamp && (Date.now() - v.timestamp < 60000);
@@ -475,6 +536,7 @@
         } else {
           teamNames = [];
           scores = {};
+          playoff = {};
           viewersCount.textContent = '1';
         }
         renderAll();
@@ -508,6 +570,7 @@
         const base = current || {};
         base.teams = teamNames;
         base.scores = scores;
+        base.playoff = playoff;
         base.updatedAt = Date.now();
         base.viewers = base.viewers || {};
         return base;
@@ -550,14 +613,49 @@
     const key = matchKey(a, b);
     if (!scores[key]) return null;
     const s = scores[key];
-    return a < b ? { a: s.a, b: s.b } : { a: s.b, b: s.a };
+    if (a < b) return { r1a: s.r1a, r1b: s.r1b, r2a: s.r2a, r2b: s.r2b };
+    return { r1a: s.r1b, r1b: s.r1a, r2a: s.r2b, r2b: s.r2a };
+  }
+
+  // Расчёт результата одного раунда по регламенту:
+  // 1 — победа A, -1 — победа B, 0 — ничья (равное число игроков)
+  function roundResult(a, b) {
+    if (a === null || a === '' || b === null || b === '') return null;
+    const va = Number(a), vb = Number(b);
+    if (isNaN(va) || isNaN(vb)) return null;
+    if (va > vb) return 1;
+    if (va < vb) return -1;
+    return 0;
+  }
+
+  // Расчёт матча: сколько раундов выиграл каждый
+  // Возвращает { roundsA, roundsB, matchResult: 1/-1/0/null }
+  function computeMatch(s) {
+    if (!s) return { roundsA: 0, roundsB: 0, matchResult: null };
+    const r1 = roundResult(s.r1a, s.r1b);
+    const r2 = roundResult(s.r2a, s.r2b);
+    let roundsA = 0, roundsB = 0;
+    if (r1 === 1) roundsA++;
+    else if (r1 === -1) roundsB++;
+    if (r2 === 1) roundsA++;
+    else if (r2 === -1) roundsB++;
+    // Если оба раунда не заполнены — результата нет
+    if (r1 === null && r2 === null) return { roundsA: 0, roundsB: 0, matchResult: null };
+    // Если заполнен только один раунд — матч ещё не завершён
+    if (r1 === null || r2 === null) {
+      return { roundsA, roundsB, matchResult: null, partial: true };
+    }
+    let matchResult = 0;
+    if (roundsA > roundsB) matchResult = 1;
+    else if (roundsA < roundsB) matchResult = -1;
+    return { roundsA, roundsB, matchResult };
   }
 
   function calculateStandings(names) {
     const stats = new Map();
     names.forEach(name => stats.set(name, {
       name, played: 0, wins: 0, draws: 0, losses: 0,
-      roundsFor: 0, roundsAgainst: 0, roundDiff: 0, pts: 0
+      roundsWon: 0, roundsLost: 0, roundDiff: 0, pts: 0
     }));
 
     const n = names.length;
@@ -566,23 +664,25 @@
         const a = names[i], b = names[j];
         const s = getScore(a, b);
         if (!s) continue;
+        const m = computeMatch(s);
+        if (m.matchResult === null) continue; // матч не завершён
         const sa = stats.get(a), sb = stats.get(b);
         sa.played++; sb.played++;
-        sa.roundsFor += s.a; sa.roundsAgainst += s.b;
-        sb.roundsFor += s.b; sb.roundsAgainst += s.a;
-        if (s.a > s.b) { sa.wins++; sb.losses++; sa.pts += 3; }
-        else if (s.a < s.b) { sb.wins++; sa.losses++; sb.pts += 3; }
+        sa.roundsWon += m.roundsA; sa.roundsLost += m.roundsB;
+        sb.roundsWon += m.roundsB; sb.roundsLost += m.roundsA;
+        if (m.matchResult === 1) { sa.wins++; sb.losses++; sa.pts += 3; }
+        else if (m.matchResult === -1) { sb.wins++; sa.losses++; sb.pts += 3; }
         else { sa.draws++; sb.draws++; sa.pts += 1; sb.pts += 1; }
       }
     }
 
     const list = Array.from(stats.values());
-    list.forEach(s => { s.roundDiff = s.roundsFor - s.roundsAgainst; });
+    list.forEach(s => { s.roundDiff = s.roundsWon - s.roundsLost; });
 
     list.sort((x, y) => {
       if (y.pts !== x.pts) return y.pts - x.pts;
       if (y.roundDiff !== x.roundDiff) return y.roundDiff - x.roundDiff;
-      if (y.roundsFor !== x.roundsFor) return y.roundsFor - x.roundsFor;
+      if (y.roundsWon !== x.roundsWon) return y.roundsWon - x.roundsWon;
       if (y.wins !== x.wins) return y.wins - x.wins;
       return x.name.localeCompare(y.name);
     });
@@ -593,6 +693,7 @@
     teamCountDisplay.textContent = teamNames.length;
     renderTeamChips();
     renderMatches();
+    renderPlayoff();
     renderStandings();
   }
 
@@ -633,6 +734,129 @@
     }
   }
 
+  function renderMatchCard(m, options = {}) {
+    const { title = 'Выход', isPlayoff = false, playoffKey = null } = options;
+    const s = getScore(m.teamA, m.teamB);
+    const played = s !== null;
+    const val = (k) => s ? (s[k] ?? '') : '';
+
+    const mres = computeMatch(s);
+    let resultText = '';
+    if (mres.matchResult !== null) {
+      if (mres.matchResult === 1) resultText = `Победа: ${escapeHtml(m.teamA)}`;
+      else if (mres.matchResult === -1) resultText = `Победа: ${escapeHtml(m.teamB)}`;
+      else resultText = 'Ничья в матче';
+    } else if (mres.partial) {
+      resultText = 'Матч не завершён (заполнен 1 раунд)';
+    } else {
+      resultText = 'Ожидание';
+    }
+
+    const card = document.createElement('div');
+    card.className = 'match-card' + (mres.matchResult !== null ? ' played' : '');
+    card.innerHTML = `
+      <div class="match-header">
+        <span class="match-tour">${title}</span>
+        <span class="match-status">${resultText}</span>
+      </div>
+      <div class="match-body">
+        <div class="round-row">
+          <div class="round-label">Раунд 1</div>
+          <div class="team-row">
+            <span class="team-label" title="${escapeHtml(m.teamA)}">${escapeHtml(m.teamA)}</span>
+            <input type="number" class="score-input" min="0" max="5" value="${val('r1a')}" data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}" data-round="r1a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+          </div>
+          <span class="match-vs">:</span>
+          <div class="team-row">
+            <span class="team-label" title="${escapeHtml(m.teamB)}">${escapeHtml(m.teamB)}</span>
+            <input type="number" class="score-input" min="0" max="5" value="${val('r1b')}" data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}" data-round="r1b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+          </div>
+        </div>
+        <div class="round-row">
+          <div class="round-label">Раунд 2</div>
+          <div class="team-row">
+            <span class="team-label" title="${escapeHtml(m.teamA)}">${escapeHtml(m.teamA)}</span>
+            <input type="number" class="score-input" min="0" max="5" value="${val('r2a')}" data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}" data-round="r2a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+          </div>
+          <span class="match-vs">:</span>
+          <div class="team-row">
+            <span class="team-label" title="${escapeHtml(m.teamB)}">${escapeHtml(m.teamB)}</span>
+            <input type="number" class="score-input" min="0" max="5" value="${val('r2b')}" data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}" data-round="r2b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+          </div>
+        </div>
+      </div>
+    `;
+    return card;
+  }
+
+  function attachScoreHandlers(container, isPlayoff = false, playoffKey = null) {
+    if (!isAdmin) return;
+    container.querySelectorAll('.score-input').forEach(input => {
+      input.addEventListener('input', () => {
+        if (isPlayoff) {
+          handlePlayoffInput(input, playoffKey);
+        } else {
+          handleMatchInput(input);
+        }
+      });
+    });
+  }
+
+  function handleMatchInput(input) {
+    const a = input.dataset.a, b = input.dataset.b;
+    const card = input.closest('.match-card');
+    const inputs = card.querySelectorAll('.score-input');
+    const valOf = (round) => {
+      const el = card.querySelector(`.score-input[data-round="${round}"]`);
+      return el ? el.value : '';
+    };
+    const r1a = valOf('r1a'), r1b = valOf('r1b');
+    const r2a = valOf('r2a'), r2b = valOf('r2b');
+    const key = matchKey(a, b);
+    if (r1a === '' && r1b === '' && r2a === '' && r2b === '') {
+      delete scores[key];
+    } else {
+      const n = (v) => v === '' ? null : parseInt(v, 10);
+      const data = { r1a: n(r1a), r1b: n(r1b), r2a: n(r2a), r2b: n(r2b) };
+      if (a < b) scores[key] = data;
+      else scores[key] = { r1a: data.r1b, r1b: data.r1a, r2a: data.r2b, r2b: data.r2a };
+    }
+    // Обновляем карточку
+    const s = getScore(a, b);
+    const mres = computeMatch(s);
+    let resultText = 'Ожидание';
+    if (mres.matchResult !== null) {
+      if (mres.matchResult === 1) resultText = `Победа: ${a}`;
+      else if (mres.matchResult === -1) resultText = `Победа: ${b}`;
+      else resultText = 'Ничья в матче';
+    } else if (mres.partial) {
+      resultText = 'Матч не завершён';
+    }
+    card.classList.toggle('played', mres.matchResult !== null);
+    const statusEl = card.querySelector('.match-status');
+    if (statusEl) statusEl.textContent = resultText;
+    renderStandings();
+    saveStateDebounced();
+  }
+
+  function handlePlayoffInput(input, key) {
+    const card = input.closest('.match-card');
+    const valOf = (round) => {
+      const el = card.querySelector(`.score-input[data-round="${round}"]`);
+      return el ? el.value : '';
+    };
+    const r1a = valOf('r1a'), r1b = valOf('r1b');
+    const r2a = valOf('r2a'), r2b = valOf('r2b');
+    const n = (v) => v === '' ? null : parseInt(v, 10);
+    if (r1a === '' && r1b === '' && r2a === '' && r2b === '') {
+      delete playoff[key];
+    } else {
+      playoff[key] = { r1a: n(r1a), r1b: n(r1b), r2a: n(r2a), r2b: n(r2b) };
+    }
+    saveStateDebounced();
+    renderPlayoff();
+  }
+
   function renderMatches() {
     matchesGrid.innerHTML = '';
     if (teamNames.length < MIN_TEAMS) {
@@ -642,60 +866,115 @@
 
     const matches = generateMatches(teamNames);
     matches.forEach(m => {
-      const s = getScore(m.teamA, m.teamB);
-      const played = s !== null;
-      const valA = s ? s.a : '';
-      const valB = s ? s.b : '';
-
-      const card = document.createElement('div');
-      card.className = 'match-card' + (played ? ' played' : '');
-      card.innerHTML = `
-        <div class="match-header">
-          <span class="match-tour">Выход</span>
-          <span class="match-status">${played ? '✅ Сыграно' : '⏳ Ожидание'}</span>
-        </div>
-        <div class="match-body">
-          <div class="team-row">
-            <span class="team-label" title="${escapeHtml(m.teamA)}">${escapeHtml(m.teamA)}</span>
-            <input type="number" class="score-input" min="0" max="9" value="${valA}" data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}" data-side="a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
-          </div>
-          <div class="match-vs">VS · раунды</div>
-          <div class="team-row">
-            <span class="team-label" title="${escapeHtml(m.teamB)}">${escapeHtml(m.teamB)}</span>
-            <input type="number" class="score-input" min="0" max="9" value="${valB}" data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}" data-side="b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
-          </div>
-        </div>
-      `;
+      const card = renderMatchCard(m, { title: 'Выход' });
       matchesGrid.appendChild(card);
     });
 
+    attachScoreHandlers(matchesGrid, false);
+  }
+
+  function renderPlayoff() {
+    playoffGrid.innerHTML = '';
+    if (teamNames.length < MIN_TEAMS) {
+      playoffGrid.innerHTML = `<div class="empty-message">${isAdmin ? 'Добавьте минимум 2 отряда' : 'Турнир ещё не начался'}</div>`;
+      return;
+    }
+
+    const standings = calculateStandings(teamNames);
+    // Формируем пары: 1-2 финал, 3-4 за 3-е место
+    const finalPair = standings.length >= 2 ? { teamA: standings[0].name, teamB: standings[1].name } : null;
+    const thirdPair = standings.length >= 4 ? { teamA: standings[2].name, teamB: standings[3].name } : null;
+
+    // Финал
+    const finalCard = document.createElement('div');
+    finalCard.className = 'playoff-card';
+    const finalMatch = finalPair ? { ...finalPair } : { teamA: '—', teamB: '—' };
+    const finalWinner = computePlayoffWinner('final', finalMatch);
+    finalCard.innerHTML = `
+      <h4>🥇 Финал · 1-е место</h4>
+      ${finalPair ? renderMatchCardHTML(finalMatch, playoff.final, 'final') : '<div class="empty-message">Нужно минимум 2 отряда</div>'}
+      ${finalWinner ? `<div class="match-result-line"><span>Победитель финала</span><span class="pts">${escapeHtml(finalWinner)}</span></div>` : ''}
+    `;
+    playoffGrid.appendChild(finalCard);
+
+    // Матч за 3-е место
+    const thirdCard = document.createElement('div');
+    thirdCard.className = 'playoff-card';
+    const thirdMatch = thirdPair ? { ...thirdPair } : { teamA: '—', teamB: '—' };
+    const thirdWinner = computePlayoffWinner('third', thirdMatch);
+    thirdCard.innerHTML = `
+      <h4>🥉 Матч за 3-е место</h4>
+      ${thirdPair ? renderMatchCardHTML(thirdMatch, playoff.third, 'third') : '<div class="empty-message">Нужно минимум 4 отряда</div>'}
+      ${thirdWinner ? `<div class="match-result-line"><span>Победитель за 3-е место</span><span class="pts">${escapeHtml(thirdWinner)}</span></div>` : ''}
+    `;
+    playoffGrid.appendChild(thirdCard);
+
+    // Обработчики
     if (isAdmin) {
-      matchesGrid.querySelectorAll('.score-input').forEach(input => {
+      playoffGrid.querySelectorAll('.score-input').forEach(input => {
         input.addEventListener('input', () => {
-          const a = input.dataset.a, b = input.dataset.b;
-          const card = input.closest('.match-card');
-          const inputA = card.querySelector('.score-input[data-side="a"]');
-          const inputB = card.querySelector('.score-input[data-side="b"]');
-          const va = inputA.value, vb = inputB.value;
-          const key = matchKey(a, b);
-          const vaNum = parseInt(va, 10), vbNum = parseInt(vb, 10);
-          if (va === '' && vb === '') {
-            delete scores[key];
-          } else {
-            const sa = isNaN(vaNum) ? 0 : vaNum;
-            const sb = isNaN(vbNum) ? 0 : vbNum;
-            if (a < b) scores[key] = { a: sa, b: sb };
-            else scores[key] = { a: sb, b: sa };
-          }
-          const hasAny = va !== '' || vb !== '';
-          card.classList.toggle('played', hasAny);
-          const statusEl = card.querySelector('.match-status');
-          if (statusEl) statusEl.textContent = hasAny ? '✅ Сыграно' : '⏳ Ожидание';
-          renderStandings();
-          saveStateDebounced();
+          const key = input.dataset.playoffKey;
+          if (key) handlePlayoffInput(input, key);
         });
       });
     }
+  }
+
+  function renderMatchCardHTML(m, s, playoffKey) {
+    const val = (k) => s && s[k] !== null && s[k] !== undefined ? s[k] : '';
+    const mres = computeMatch(s || null);
+    let resultText = 'Ожидание';
+    if (mres.matchResult !== null) {
+      if (mres.matchResult === 1) resultText = `Победа: ${escapeHtml(m.teamA)}`;
+      else if (mres.matchResult === -1) resultText = `Победа: ${escapeHtml(m.teamB)}`;
+      else resultText = 'Ничья';
+    } else if (mres.partial) {
+      resultText = 'Матч не завершён';
+    }
+    return `
+      <div class="match-card" data-playoff="${playoffKey}">
+        <div class="match-header">
+          <span class="match-tour">Плей-офф</span>
+          <span class="match-status">${resultText}</span>
+        </div>
+        <div class="match-body">
+          <div class="round-row">
+            <div class="round-label">Раунд 1</div>
+            <div class="team-row">
+              <span class="team-label" title="${escapeHtml(m.teamA)}">${escapeHtml(m.teamA)}</span>
+              <input type="number" class="score-input" min="0" max="5" value="${val('r1a')}" data-playoff-key="${playoffKey}" data-round="r1a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+            </div>
+            <span class="match-vs">:</span>
+            <div class="team-row">
+              <span class="team-label" title="${escapeHtml(m.teamB)}">${escapeHtml(m.teamB)}</span>
+              <input type="number" class="score-input" min="0" max="5" value="${val('r1b')}" data-playoff-key="${playoffKey}" data-round="r1b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+            </div>
+          </div>
+          <div class="round-row">
+            <div class="round-label">Раунд 2</div>
+            <div class="team-row">
+              <span class="team-label" title="${escapeHtml(m.teamA)}">${escapeHtml(m.teamA)}</span>
+              <input type="number" class="score-input" min="0" max="5" value="${val('r2a')}" data-playoff-key="${playoffKey}" data-round="r2a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+            </div>
+            <span class="match-vs">:</span>
+            <div class="team-row">
+              <span class="team-label" title="${escapeHtml(m.teamB)}">${escapeHtml(m.teamB)}</span>
+              <input type="number" class="score-input" min="0" max="5" value="${val('r2b')}" data-playoff-key="${playoffKey}" data-round="r2b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function computePlayoffWinner(key, matchPair) {
+    const s = playoff[key];
+    if (!s) return null;
+    const mres = computeMatch(s);
+    if (mres.matchResult === null) return null;
+    if (mres.matchResult === 1) return matchPair.teamA;
+    if (mres.matchResult === -1) return matchPair.teamB;
+    return 'Ничья';
   }
 
   function renderStandings() {
@@ -723,7 +1002,7 @@
           <td>${s.wins}</td>
           <td>${s.draws}</td>
           <td>${s.losses}</td>
-          <td>${s.roundsFor}:${s.roundsAgainst}</td>
+          <td>${s.roundsWon}:${s.roundsLost}</td>
           <td>${s.roundDiff > 0 ? '+' : ''}${s.roundDiff}</td>
           <td class="pts-cell">${s.pts}</td>
         </tr>
@@ -766,7 +1045,7 @@
   function clearTeams() {
     if (!isAdmin || !teamNames.length) return;
     if (!confirm('Расформировать все отряды и очистить результаты?')) return;
-    teamNames = []; scores = {};
+    teamNames = []; scores = {}; playoff = {};
     saveState();
     renderAll();
   }
@@ -778,7 +1057,7 @@
       const j = Math.floor(Math.random() * (i + 1));
       [teamNames[i], teamNames[j]] = [teamNames[j], teamNames[i]];
     }
-    scores = {};
+    scores = {}; playoff = {};
     saveState();
     renderAll();
     showToast('Жеребьёвка проведена');
@@ -786,7 +1065,7 @@
 
   function resetScores() {
     if (!isAdmin) return;
-    scores = {};
+    scores = {}; playoff = {};
     saveState();
     renderAll();
     showToast('Счёт сброшен');
