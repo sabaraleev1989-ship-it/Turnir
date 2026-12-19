@@ -98,6 +98,57 @@
     .online-status.is-offline .online-dot { background: #f59e0b; }
     .online-status.is-offline { color: #f59e0b; border-color: rgba(245,158,11,0.35); }
 
+    /* Плавающее окно трансляции */
+    .stream-float {
+      position: fixed;
+      bottom: 0.6rem;
+      right: 0.6rem;
+      z-index: 500;
+      background: rgba(10, 14, 10, 0.95);
+      border: 2px solid rgba(234, 179, 8, 0.5);
+      border-radius: 0.8rem;
+      padding: 0.4rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(234, 179, 8, 0.2);
+      display: none;
+      flex-direction: column;
+      gap: 0.3rem;
+      max-width: 92vw;
+      transition: all 0.25s;
+    }
+    .stream-float.visible { display: flex; }
+    .stream-float.collapsed video { display: none; }
+    .stream-float.collapsed { padding: 0.25rem; }
+
+    .stream-float-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem;
+      font-size: 0.56rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.5px; color: #eab308;
+    }
+    .stream-float-header .live-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #dc2626; box-shadow: 0 0 6px #dc2626; animation: blinkLive 1.2s infinite;
+      margin-right: 0.25rem;
+    }
+    @keyframes blinkLive { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .stream-float button.toggle-btn {
+      background: transparent; border: none; color: #9ca98f;
+      cursor: pointer; font-size: 0.72rem; padding: 0 0.2rem; line-height: 1;
+    }
+    .stream-float button.toggle-btn:hover { color: #eab308; }
+
+    .stream-float video {
+      width: 220px;
+      max-width: 80vw;
+      border-radius: 0.5rem;
+      background: #000;
+      display: block;
+    }
+
+    .stream-float .stream-meta {
+      font-size: 0.5rem; color: #8b9a84; text-align: center;
+    }
+
     .reglament-info {
       display: flex; flex-wrap: wrap; gap: 0.3rem;
       background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(234, 179, 8, 0.12);
@@ -138,6 +189,10 @@
     .btn-outline { background: transparent; border: 1.5px solid #eab308; color: #eab308; box-shadow: none; }
     .btn-random { background: linear-gradient(135deg, #dc2626, #7f1d1d); color: white; }
     .btn-danger { background: transparent; border: 1.5px solid #f87171; color: #f87171; box-shadow: none; }
+    .btn-sm { padding: 0.25rem 0.5rem; font-size: 0.52rem; border-radius: 1.5rem; }
+    .btn-live { background: linear-gradient(135deg, #dc2626, #7f1d1d); color: white; box-shadow: 0 5px 12px rgba(220,38,38,0.35); }
+    .btn-live:hover { filter: brightness(1.1); }
+    .btn-live.stop { background: linear-gradient(135deg, #6b7280, #374151); }
 
     .teams-scroll {
       display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem;
@@ -212,6 +267,9 @@
       max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       font-size: 0.52rem;
     }
+    .match-status.win-a, .match-status.win-b { color: #22c55e; }
+    .match-status.draw { color: #facc15; }
+    .match-status.partial { color: #f59e0b; }
 
     .match-teams-compact { display: flex; flex-direction: column; gap: 0.25rem; }
 
@@ -221,6 +279,11 @@
       padding: 0.28rem 0.4rem 0.28rem 0.5rem;
       border: 1px solid rgba(255, 255, 255, 0.05);
       min-height: 30px;
+      transition: 0.2s;
+    }
+    .team-line.winner-a, .team-line.winner-b {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(20, 50, 25, 0.55);
     }
 
     .team-line .team-label {
@@ -244,6 +307,8 @@
     }
     .score-input:focus { border-color: #eab308; box-shadow: 0 0 0 1.5px rgba(234, 179, 8, 0.3); }
     .score-input:disabled { opacity: 0.65; }
+    .score-input.win-cell { border-color: rgba(34, 197, 94, 0.6); background: rgba(20, 50, 25, 0.5); color: #22c55e; }
+    .score-input.lose-cell { border-color: rgba(220, 38, 38, 0.35); color: #f87171; }
 
     .rounds-caption {
       display: flex; justify-content: space-between; align-items: center;
@@ -252,6 +317,72 @@
     }
     .rounds-caption .num { display: inline-flex; gap: 0.2rem; }
     .rounds-caption .num span { width: 36px; text-align: center; }
+
+    .round-legend {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.52rem; color: #9ca98f; padding: 0.15rem 0.2rem 0 0.2rem;
+      margin-top: 0.05rem;
+    }
+    .round-legend .r-res {
+      font-weight: 800; letter-spacing: 0.3px;
+      padding: 0.05rem 0.35rem; border-radius: 0.4rem;
+      background: rgba(255,255,255,0.04);
+    }
+    .round-legend .r-res.win-a, .round-legend .r-res.win-b { color: #22c55e; background: rgba(34,197,94,0.12); }
+    .round-legend .r-res.draw { color: #facc15; background: rgba(250,204,21,0.12); }
+
+    .timer-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.3rem;
+      margin-top: 0.15rem;
+      padding-top: 0.3rem;
+      border-top: 1px dashed rgba(234, 179, 8, 0.15);
+    }
+
+    .timer-round-block { flex: 1; display: flex; flex-direction: column; gap: 0.2rem; align-items: center; }
+    .timer-label { font-size: 0.48rem; font-weight: 800; color: #9ca98f; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .timer-display {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+      font-weight: 900; font-size: 1.05rem;
+      color: #eab308; letter-spacing: 0.5px; line-height: 1;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 0.25rem 0.5rem; border-radius: 0.4rem;
+      border: 1px solid rgba(234, 179, 8, 0.25);
+      min-width: 60px; text-align: center; transition: all 0.2s;
+    }
+    .timer-display.running { color: #22c55e; border-color: rgba(34, 197, 94, 0.5); box-shadow: 0 0 12px rgba(34, 197, 94, 0.3); }
+    .timer-display.finished { color: #dc2626; border-color: rgba(220, 38, 38, 0.6); animation: blinkTimer 0.6s infinite; }
+    .timer-display.warning { color: #f59e0b; border-color: rgba(245, 158, 11, 0.6); }
+
+    @keyframes blinkTimer { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .timer-controls { display: flex; gap: 0.2rem; }
+    .timer-btn {
+      background: rgba(234, 179, 8, 0.15);
+      border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #eab308; font-weight: 800; font-size: 0.62rem;
+      padding: 0.18rem 0.4rem; border-radius: 0.35rem;
+      cursor: pointer; transition: 0.15s; line-height: 1; min-width: 28px;
+    }
+    .timer-btn:hover { background: rgba(234, 179, 8, 0.3); }
+    .timer-btn.play { background: rgba(34, 197, 94, 0.2); border-color: rgba(34, 197, 94, 0.5); color: #22c55e; }
+    .timer-btn.stop { background: rgba(245, 158, 11, 0.2); border-color: rgba(245, 158, 11, 0.5); color: #f59e0b; }
+    .timer-btn.reset { background: rgba(220, 38, 38, 0.15); border-color: rgba(220, 38, 38, 0.4); color: #f87171; }
+
+    .time-settings {
+      display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(234, 179, 8, 0.15);
+      border-radius: 0.6rem; padding: 0.4rem 0.5rem; font-size: 0.6rem;
+    }
+    .time-settings label { color: #9ca98f; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; font-size: 0.55rem; }
+    .time-settings input[type="number"] {
+      width: 46px; background: #101710; border: 1px solid #33402f;
+      color: #eab308; font-weight: 900; font-size: 0.78rem;
+      padding: 0.25rem 0.3rem; border-radius: 0.4rem; text-align: center; outline: none;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .time-settings input[type="number"]:focus { border-color: #eab308; }
 
     .playoff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.5rem; }
     .playoff-card {
@@ -324,6 +455,8 @@
       .matches-grid { grid-template-columns: 1fr; }
       .score-input { width: 34px; min-width: 34px; flex-basis: 34px; font-size: 0.74rem; }
       .rounds-caption .num span { width: 34px; }
+      .timer-display { font-size: 0.95rem; }
+      .stream-float video { width: 160px; }
     }
   </style>
 </head>
@@ -348,7 +481,7 @@
 
   <div class="reglament-info">
     <span><strong>2×5 мин</strong> · смена сторон</span>
-    <span><strong>Раунд:</strong> оставшиеся игроки (3:2, 0:5, 2:2)</span>
+    <span><strong>Раунд:</strong> живых игроков 0–5 (1:3 → победа B)</span>
     <span><strong>Матч:</strong> победа 3 · ничья 1 · поражение 0</span>
   </div>
 
@@ -364,6 +497,17 @@
       <button class="btn btn-random" id="randomizeBtn">🎲 Жребий</button>
       <button class="btn btn-outline" id="resetScoresBtn">🧹 Сброс</button>
       <button class="btn btn-danger" id="clearTeamsBtn">🗑 Очистить</button>
+      <button class="btn btn-live" id="liveBtn">📹 Начать трансляцию</button>
+    </div>
+    <div class="time-settings">
+      <label>⏱ Время раунда:</label>
+      <input type="number" id="defaultMinutes" min="0" max="60" value="5" />
+      <span style="color:#9ca98f;">мин</span>
+      <input type="number" id="defaultSeconds" min="0" max="59" value="0" />
+      <span style="color:#9ca98f;">сек</span>
+      <button class="btn btn-outline btn-sm" id="applyTimeBtn" title="Применить ко всем таймерам">✓ Применить</button>
+      <button class="btn btn-outline btn-sm" id="resetTimersBtn" title="Сбросить все таймеры">↺ Все таймеры</button>
+      <button class="btn btn-outline btn-sm" id="testSoundBtn" title="Проверить звук">🔊 Звук</button>
     </div>
     <div class="teams-scroll" id="teamChipsContainer"></div>
   </div>
@@ -371,7 +515,7 @@
   <div class="section">
     <div class="section-title">
       ⚔️ Боевые выходы
-      <span class="section-hint">В протокол — оставшиеся игроки (3:2, 0:5, 2:2)</span>
+      <span class="section-hint">В протокол — живых игроков (0–5)</span>
     </div>
     <div class="matches-grid" id="matchesGrid"></div>
   </div>
@@ -393,9 +537,19 @@
   </div>
 
   <div class="footer">
-    <div>💡 CQB: 2 раунда × 5 мин. Раунд — кто больше оставил игроков. Матч — кто выиграл больше раундов.</div>
+    <div>💡 Вводим живых игроков: 1:3 → победа второй команды в раунде.</div>
     <div class="footer-credit">🦂 Создатель приложения: <strong>СК «Скорпион»</strong></div>
   </div>
+</div>
+
+<!-- Плавающее окно трансляции -->
+<div class="stream-float" id="streamFloat">
+  <div class="stream-float-header">
+    <span><span class="live-dot"></span>Прямой эфир</span>
+    <button class="toggle-btn" id="streamToggleBtn" title="Свернуть/развернуть">▾</button>
+  </div>
+  <video id="streamVideo" autoplay playsinline muted></video>
+  <div class="stream-meta" id="streamMeta">Подключение…</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -403,7 +557,7 @@
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
   import {
-    getDatabase, ref, onValue, set, onDisconnect, runTransaction
+    getDatabase, ref, onValue, set, onDisconnect, runTransaction, remove
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
   const firebaseConfig = {
@@ -421,12 +575,35 @@
 
   const MIN_TEAMS = 2;
   const MAX_TEAMS = 10;
+  const DEFAULT_ROUND_SECONDS = 300;
+  const ICE_SERVERS = {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' }
+    ]
+  };
+
   let teamNames = [];
   let scores = {};
   let playoff = {};
+  let timers = {};
+  let roundTimeSeconds = DEFAULT_ROUND_SECONDS;
   let isAdmin = false;
   let db = null;
   let myViewerId = 'viewer-' + Math.random().toString(36).slice(2, 10);
+  let localTimerInterval = null;
+  let audioCtx = null;
+  let finishedTimers = new Set();
+
+  // Трансляция
+  let isBroadcasting = false;
+  let broadcastStream = null; // локальный MediaStream админа
+  let broadcastPC = null;      // RTCPeerConnection у админа (для каждого зрителя)
+  let viewerPCs = new Map();    // viewerId -> RTCPeerConnection
+  let viewerId = myViewerId;
+  let localStream = null;
+  let isStreamLive = false;
+  let streamMetaUnsub = null;
 
   const teamCountDisplay = document.getElementById('teamCountDisplay');
   const newTeamNameInput = document.getElementById('newTeamNameInput');
@@ -445,6 +622,16 @@
   const adminPanel = document.getElementById('adminPanel');
   const toastEl = document.getElementById('toast');
   const viewersCount = document.getElementById('viewersCount');
+  const defaultMinutesInput = document.getElementById('defaultMinutes');
+  const defaultSecondsInput = document.getElementById('defaultSeconds');
+  const applyTimeBtn = document.getElementById('applyTimeBtn');
+  const resetTimersBtn = document.getElementById('resetTimersBtn');
+  const testSoundBtn = document.getElementById('testSoundBtn');
+  const liveBtn = document.getElementById('liveBtn');
+  const streamFloat = document.getElementById('streamFloat');
+  const streamVideo = document.getElementById('streamVideo');
+  const streamMeta = document.getElementById('streamMeta');
+  const streamToggleBtn = document.getElementById('streamToggleBtn');
 
   function showToast(msg) {
     toastEl.textContent = msg;
@@ -462,7 +649,76 @@
 
   function matchKey(a, b) { return a < b ? `${a}|${b}` : `${b}|${a}`; }
   function parseScoreKey(key) { const [a, b] = key.split('|'); return { a, b }; }
+  function timerKey(matchKeyStr, round) { return `${matchKeyStr}|${round}`; }
 
+  function formatTime(seconds) {
+    const s = Math.max(0, Math.floor(seconds));
+    const m = Math.floor(s / 60);
+    const sec = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+  }
+
+  // ====== ЗВУК ======
+  function initAudio() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  }
+
+  function playSignal() {
+    initAudio();
+    if (!audioCtx) return;
+    try {
+      const now = audioCtx.currentTime;
+      for (let i = 0; i < 3; i++) {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.0001, now + i * 0.45);
+        gain.gain.exponentialRampToValueAtTime(0.4, now + i * 0.45 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.45 + 0.35);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now + i * 0.45);
+        osc.stop(now + i * 0.45 + 0.4);
+      }
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200, 100, 400]);
+    } catch (e) {}
+  }
+
+  // ====== ТАЙМЕР ======
+  function getTimer(key) { return timers[key] || null; }
+  function ensureTimer(key) {
+    if (!timers[key]) timers[key] = { secondsLeft: roundTimeSeconds, totalSeconds: roundTimeSeconds, running: false, endTime: 0 };
+    return timers[key];
+  }
+  function startTimer(key) {
+    if (!isAdmin) return;
+    const t = ensureTimer(key);
+    if (t.secondsLeft <= 0) t.secondsLeft = roundTimeSeconds;
+    t.running = true; t.endTime = Date.now() + t.secondsLeft * 1000;
+    timers[key] = t; saveState(); renderAll();
+  }
+  function stopTimer(key) {
+    if (!isAdmin) return;
+    const t = getTimer(key);
+    if (!t) return;
+    if (t.running) t.secondsLeft = Math.max(0, Math.ceil((t.endTime - Date.now()) / 1000));
+    t.running = false; t.endTime = 0;
+    timers[key] = t; saveState(); renderAll();
+  }
+  function resetTimer(key) {
+    if (!isAdmin) return;
+    timers[key] = { secondsLeft: roundTimeSeconds, totalSeconds: roundTimeSeconds, running: false, endTime: 0 };
+    saveState(); renderAll();
+  }
+  function resetAllTimers() {
+    if (!isAdmin) return;
+    timers = {}; saveState(); renderAll(); showToast('Все таймеры сброшены');
+  }
+
+  // ====== FIREBASE ======
   function setOnlineStatus(ok) {
     onlineStatus.classList.remove('is-online', 'is-offline');
     if (ok) { onlineStatus.classList.add('is-online'); onlineText.textContent = 'Онлайн'; }
@@ -474,7 +730,6 @@
       const app = initializeApp(firebaseConfig);
       db = getDatabase(app);
       const stateRef = ref(db, `tournaments/${ROOM_ID}`);
-
       onValue(stateRef, (snap) => {
         setOnlineStatus(true);
         const data = snap.val();
@@ -482,11 +737,19 @@
           teamNames = Array.isArray(data.teams) ? data.teams : (data.teams ? Object.values(data.teams) : []);
           scores = data.scores || {};
           playoff = data.playoff || {};
+          timers = data.timers || {};
+          if (data.roundTimeSeconds) {
+            roundTimeSeconds = data.roundTimeSeconds;
+            const m = Math.floor(roundTimeSeconds / 60);
+            const s = roundTimeSeconds % 60;
+            if (defaultMinutesInput) defaultMinutesInput.value = m;
+            if (defaultSecondsInput) defaultSecondsInput.value = s;
+          }
           const viewersMap = data.viewers || {};
           const activeViewers = Object.values(viewersMap).filter(v => v && v.timestamp && (Date.now() - v.timestamp < 60000)).length;
           viewersCount.textContent = Math.max(1, activeViewers);
         } else {
-          teamNames = []; scores = {}; playoff = {};
+          teamNames = []; scores = {}; playoff = {}; timers = {};
           viewersCount.textContent = '1';
         }
         renderAll();
@@ -501,6 +764,9 @@
       onDisconnect(meRef).remove();
       setInterval(() => { if (db) set(meRef, { timestamp: Date.now() }).catch(() => {}); }, 20000);
       window.addEventListener('beforeunload', () => { if (db) set(meRef, null).catch(() => {}); });
+
+      // Подписка на трансляцию
+      setupStreamListeners();
     } catch (e) { console.error(e); setOnlineStatus(false); }
   }
 
@@ -512,6 +778,8 @@
         base.teams = teamNames;
         base.scores = scores;
         base.playoff = playoff;
+        base.timers = timers;
+        base.roundTimeSeconds = roundTimeSeconds;
         base.updatedAt = Date.now();
         base.viewers = base.viewers || {};
         return base;
@@ -526,8 +794,8 @@
     isAdmin = v;
     adminPanel.classList.toggle('hidden', !isAdmin);
     toggleAdminBtn.textContent = isAdmin ? '👤 Выйти' : '🔑 Админ';
-    if (isAdmin) roleText.innerHTML = '<strong>Админ</strong> · управление отрядами и раундами';
-    else roleText.innerHTML = 'Просмотр · <strong>только админ меняет счёт</strong>';
+    if (isAdmin) roleText.innerHTML = '<strong>Админ</strong> · управление отрядами, раундами, таймерами и трансляцией';
+    else roleText.innerHTML = 'Просмотр · <strong>только админ меняет счёт, таймеры и запускает эфир</strong>';
     renderAll();
   }
 
@@ -550,28 +818,30 @@
   }
 
   function roundResult(a, b) {
-    if (a === null || a === '' || b === null || b === '') return null;
+    if (a === null || a === undefined || b === null || b === undefined) return null;
+    if (a === '' || b === '') return null;
     const va = Number(a), vb = Number(b);
     if (isNaN(va) || isNaN(vb)) return null;
-    return va > vb ? 1 : va < vb ? -1 : 0;
+    if (va > vb) return 1;
+    if (va < vb) return -1;
+    return 0;
   }
 
   function computeMatch(s) {
-    if (!s) return { roundsA: 0, roundsB: 0, matchResult: null };
+    if (!s) return { roundsA: 0, roundsB: 0, matchResult: null, r1: null, r2: null };
     const r1 = roundResult(s.r1a, s.r1b);
     const r2 = roundResult(s.r2a, s.r2b);
     let roundsA = 0, roundsB = 0;
     if (r1 === 1) roundsA++; else if (r1 === -1) roundsB++;
     if (r2 === 1) roundsA++; else if (r2 === -1) roundsB++;
-    if (r1 === null && r2 === null) return { roundsA: 0, roundsB: 0, matchResult: null };
-    if (r1 === null || r2 === null) return { roundsA, roundsB, matchResult: null, partial: true };
+    if (r1 === null && r2 === null) return { roundsA: 0, roundsB: 0, matchResult: null, r1, r2 };
+    if (r1 === null || r2 === null) return { roundsA, roundsB, matchResult: null, partial: true, r1, r2 };
     let matchResult = 0;
     if (roundsA > roundsB) matchResult = 1;
     else if (roundsA < roundsB) matchResult = -1;
-    return { roundsA, roundsB, matchResult };
+    return { roundsA, roundsB, matchResult, r1, r2 };
   }
 
-  // Проверка, завершён ли круговой этап: все матчи сыграны (оба раунда заполнены)
   function isRoundRobinComplete(names) {
     if (names.length < MIN_TEAMS) return false;
     const matches = generateMatches(names);
@@ -580,7 +850,7 @@
       const s = getScore(m.teamA, m.teamB);
       if (!s) return false;
       const mres = computeMatch(s);
-      if (mres.matchResult === null) return false; // матч не завершён (не оба раунда)
+      if (mres.matchResult === null) return false;
     }
     return true;
   }
@@ -616,12 +886,263 @@
     return list;
   }
 
+  // ====== ТИК ТАЙМЕРОВ ======
+  function startLocalTimerTick() {
+    if (localTimerInterval) return;
+    localTimerInterval = setInterval(() => {
+      let changed = false;
+      for (const [key, t] of Object.entries(timers)) {
+        if (t && t.running && t.endTime) {
+          const ms = t.endTime - Date.now();
+          const left = Math.max(0, Math.ceil(ms / 1000));
+          if (left !== t.secondsLeft) { t.secondsLeft = left; changed = true; }
+          if (left === 0 && !finishedTimers.has(key)) {
+            finishedTimers.add(key);
+            playSignal();
+            if (isAdmin) { t.running = false; t.endTime = 0; saveStateDebounced(); }
+            changed = true;
+          }
+        }
+      }
+      if (changed) updateTimerDisplays();
+    }, 250);
+  }
+
+  function updateTimerDisplays() {
+    document.querySelectorAll('.timer-display').forEach(el => {
+      const key = el.dataset.timerKey;
+      const t = timers[key];
+      if (!t) return;
+      let left = t.secondsLeft;
+      if (t.running && t.endTime) left = Math.max(0, Math.ceil((t.endTime - Date.now()) / 1000));
+      el.textContent = formatTime(left);
+      el.classList.remove('running', 'finished', 'warning');
+      if (left === 0) el.classList.add('finished');
+      else if (t.running) el.classList.add('running');
+      else if (left <= 30 && left > 0) el.classList.add('warning');
+    });
+  }
+
+  // ====== ПРЯМАЯ ТРАНСЛЯЦИЯ (WebRTC + Firebase Signaling) ======
+  function setupStreamListeners() {
+    if (!db) return;
+
+    // Слушаем статус эфира: live
+    const liveRef = ref(db, `tournaments/${ROOM_ID}/live`);
+    onValue(liveRef, (snap) => {
+      const data = snap.val();
+      isStreamLive = !!(data && data.active);
+      if (isStreamLive) {
+        streamFloat.classList.add('visible');
+        if (!isAdmin) {
+          streamMeta.textContent = 'Подключение к эфиру…';
+          // Зритель подключается как viewer
+          startViewerConnection();
+        } else {
+          streamMeta.textContent = 'Вы в эфире (админ)';
+        }
+      } else {
+        streamFloat.classList.remove('visible');
+        stopViewerConnection();
+      }
+    });
+
+    // Админ слушает запросы зрителей на подключение
+    const signalsRef = ref(db, `tournaments/${ROOM_ID}/live/signals`);
+    onValue(signalsRef, (snap) => {
+      if (!isAdmin || !isBroadcasting) return;
+      const signals = snap.val() || {};
+      for (const [viewerIdKey, signal] of Object.entries(signals)) {
+        if (!signal || !signal.from) continue;
+        if (signal.from === 'admin') continue;
+        // Если ещё нет PC для этого зрителя — создаём
+        if (!viewerPCs.has(viewerIdKey)) {
+          const pc = new RTCPeerConnection(ICE_SERVERS);
+          viewerPCs.set(viewerIdKey, pc);
+          if (localStream) {
+            localStream.getTracks().forEach(track => pc.addTrack(track, localStream));
+          }
+          pc.onicecandidate = (e) => {
+            if (e.candidate) {
+              set(ref(db, `tournaments/${ROOM_ID}/live/signals/${viewerIdKey}/fromAdmin`), {
+                type: 'ice',
+                candidate: e.candidate.toJSON()
+              });
+            }
+          };
+          pc.onconnectionstatechange = () => {
+            if (pc.connectionState === 'failed' || pc.connectionState === 'closed') {
+              pc.close();
+              viewerPCs.delete(viewerIdKey);
+            }
+          };
+        }
+      }
+      // Обрабатываем входящие offer/ice от зрителей
+      processSignalsAsAdmin(signals);
+    });
+  }
+
+  async function processSignalsAsAdmin(signals) {
+    for (const [viewerIdKey, signal] of Object.entries(signals)) {
+      if (!signal || signal.from === 'admin' || signal.from === 'viewer') {
+        // viewer → admin сигналы
+        if (signal.type === 'request' || signal.type === 'ice-from-viewer') {
+          // обработаем ниже
+        }
+      }
+      if (!signal) continue;
+      const pc = viewerPCs.get(viewerIdKey);
+      if (!pc) continue;
+      if (signal.type === 'offer') {
+        try {
+          await pc.setRemoteDescription(new RTCSessionDescription(signal));
+          const answer = await pc.createAnswer();
+          await pc.setLocalDescription(answer);
+          await set(ref(db, `tournaments/${ROOM_ID}/live/signals/${viewerIdKey}/fromAdmin`), {
+            type: 'answer',
+            sdp: answer.sdp
+          });
+        } catch (e) { console.error('Admin offer error', e); }
+      } else if (signal.type === 'ice' && signal.candidate) {
+        try {
+          await pc.addIceCandidate(new RTCIceCandidate(signal.candidate));
+        } catch (e) { console.error('Admin ice error', e); }
+      }
+    }
+  }
+
+  // ====== ЗАПУСК/ОСТАНОВКА ЭФИРА (АДМИН) ======
+  async function startBroadcast() {
+    if (!isAdmin || !db) return;
+    try {
+      localStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } },
+        audio: true
+      });
+      broadcastStream = localStream;
+      streamVideo.srcObject = localStream;
+      streamVideo.muted = true;
+      streamVideo.play().catch(() => {});
+
+      isBroadcasting = true;
+      liveBtn.textContent = '⏹ Остановить';
+      liveBtn.classList.add('stop');
+      streamFloat.classList.add('visible');
+      streamMeta.textContent = 'Вы в эфире (админ)';
+
+      await set(ref(db, `tournaments/${ROOM_ID}/live`), {
+        active: true,
+        startedAt: Date.now(),
+        startedBy: myViewerId
+      });
+      showToast('Эфир запущен');
+    } catch (e) {
+      console.error('startBroadcast error:', e);
+      showToast('Не удалось получить доступ к камере');
+    }
+  }
+
+  async function stopBroadcast() {
+    if (!isAdmin) return;
+    isBroadcasting = false;
+    if (localStream) {
+      localStream.getTracks().forEach(t => t.stop());
+      localStream = null;
+    }
+    broadcastStream = null;
+    viewerPCs.forEach(pc => { try { pc.close(); } catch(e){} });
+    viewerPCs.clear();
+
+    if (streamVideo.srcObject) {
+      streamVideo.srcObject = null;
+    }
+    streamFloat.classList.remove('visible');
+    liveBtn.textContent = '📹 Начать трансляцию';
+    liveBtn.classList.remove('stop');
+
+    if (db) {
+      await remove(ref(db, `tournaments/${ROOM_ID}/live`));
+    }
+    showToast('Эфир остановлен');
+  }
+
+  // ====== ПОДКЛЮЧЕНИЕ ЗРИТЕЛЯ ======
+  let viewerPC = null;
+  let viewerSignalUnsub = null;
+
+  async function startViewerConnection() {
+    if (isAdmin || !db) return;
+    if (viewerPC) return;
+    viewerPC = new RTCPeerConnection(ICE_SERVERS);
+    viewerPC.ontrack = (event) => {
+      streamVideo.srcObject = event.streams[0];
+      streamVideo.muted = true;
+      streamVideo.play().catch(() => {});
+      streamMeta.textContent = 'В эфире';
+    };
+    viewerPC.onicecandidate = (e) => {
+      if (e.candidate) {
+        set(ref(db, `tournaments/${ROOM_ID}/live/signals/${myViewerId}/fromViewer`), {
+          type: 'ice',
+          candidate: e.candidate.toJSON()
+        });
+      }
+    };
+    viewerPC.onconnectionstatechange = () => {
+      if (viewerPC.connectionState === 'connected') {
+        streamMeta.textContent = 'В эфире';
+      } else if (viewerPC.connectionState === 'failed' || viewerPC.connectionState === 'disconnected') {
+        streamMeta.textContent = 'Связь потеряна…';
+      }
+    };
+
+    // Отправляем запрос админу на подключение
+    await set(ref(db, `tournaments/${ROOM_ID}/live/signals/${myViewerId}`), {
+      from: 'viewer',
+      viewerId: myViewerId
+    });
+
+    // Слушаем ответы админа
+    const adminSignalsRef = ref(db, `tournaments/${ROOM_ID}/live/signals/${myViewerId}/fromAdmin`);
+    viewerSignalUnsub = onValue(adminSignalsRef, async (snap) => {
+      const s = snap.val();
+      if (!s || !viewerPC) return;
+      if (s.type === 'answer') {
+        try {
+          await viewerPC.setRemoteDescription(new RTCSessionDescription(s));
+        } catch (e) { console.error('Viewer answer error', e); }
+      } else if (s.type === 'ice' && s.candidate) {
+        try { await viewerPC.addIceCandidate(new RTCIceCandidate(s.candidate)); }
+        catch (e) { console.error('Viewer ice error', e); }
+      }
+    });
+
+    // Создаём offer и отправляем админу
+    try {
+      const offer = await viewerPC.createOffer();
+      await viewerPC.setLocalDescription(offer);
+      await set(ref(db, `tournaments/${ROOM_ID}/live/signals/${myViewerId}/fromViewer`), {
+        type: 'offer',
+        sdp: offer.sdp
+      });
+    } catch (e) { console.error('Viewer offer error', e); }
+  }
+
+  function stopViewerConnection() {
+    if (viewerSignalUnsub) { viewerSignalUnsub(); viewerSignalUnsub = null; }
+    if (viewerPC) { try { viewerPC.close(); } catch(e){} viewerPC = null; }
+    if (streamVideo.srcObject) { streamVideo.srcObject = null; }
+  }
+
+  // ====== РЕНДЕР ======
   function renderAll() {
     teamCountDisplay.textContent = teamNames.length;
     renderTeamChips();
     renderMatches();
     renderPlayoff();
     renderStandings();
+    updateTimerDisplays();
   }
 
   function renderTeamChips() {
@@ -653,49 +1174,130 @@
             newScores[k] = v;
           }
           scores = newScores;
+          const newTimers = {};
+          for (const [k, v] of Object.entries(timers)) {
+            const [mk] = k.split('|');
+            if (!mk) continue;
+            const { a, b } = parseScoreKey(mk);
+            if (a === removed || b === removed) continue;
+            newTimers[k] = v;
+          }
+          timers = newTimers;
           saveState(); renderAll();
         });
       });
     }
   }
 
+  function renderTimerBlock(mKey, roundNum) {
+    const key = timerKey(mKey, roundNum);
+    const t = timers[key];
+    let left = t ? t.secondsLeft : roundTimeSeconds;
+    if (t && t.running && t.endTime) left = Math.max(0, Math.ceil((t.endTime - Date.now()) / 1000));
+    const running = t && t.running;
+    const finished = left === 0;
+    const classes = ['timer-display'];
+    if (finished) classes.push('finished');
+    else if (running) classes.push('running');
+    else if (left <= 30 && left > 0) classes.push('warning');
+
+    const controls = isAdmin ? `
+      <div class="timer-controls">
+        ${!running && !finished ? `<button class="timer-btn play" data-timer-action="start" data-timer-key="${key}" title="Старт">▶</button>` : ''}
+        ${running ? `<button class="timer-btn stop" data-timer-action="stop" data-timer-key="${key}" title="Пауза">⏸</button>` : ''}
+        <button class="timer-btn reset" data-timer-action="reset" data-timer-key="${key}" title="Сброс">↺</button>
+      </div>
+    ` : '';
+
+    return `
+      <div class="timer-round-block">
+        <div class="timer-label">Раунд ${roundNum} · таймер</div>
+        <div class="${classes.join(' ')}" data-timer-key="${key}">${formatTime(left)}</div>
+        ${controls}
+      </div>
+    `;
+  }
+
+  function attachTimerHandlers(container) {
+    if (!isAdmin) return;
+    container.querySelectorAll('.timer-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const action = btn.dataset.timerAction;
+        const key = btn.dataset.timerKey;
+        if (action === 'start') startTimer(key);
+        else if (action === 'stop') stopTimer(key);
+        else if (action === 'reset') resetTimer(key);
+      });
+    });
+  }
+
+  function roundWinnerLabel(r) {
+    if (r === 1) return { text: 'A +', cls: 'win-a' };
+    if (r === -1) return { text: 'B +', cls: 'win-b' };
+    if (r === 0) return { text: 'ничья', cls: 'draw' };
+    return null;
+  }
+
   function renderCompactCard(m, s, options = {}) {
     const { title = 'Выход', isPlayoff = false, playoffKey = null } = options;
     const val = (k) => (s && s[k] !== null && s[k] !== undefined) ? s[k] : '';
     const mres = computeMatch(s);
-    let resultText = 'Ожидание';
-    if (mres.matchResult === 1) resultText = `+ ${escapeHtml(m.teamA)}`;
-    else if (mres.matchResult === -1) resultText = `+ ${escapeHtml(m.teamB)}`;
-    else if (mres.matchResult === 0) resultText = 'Ничья';
-    else if (mres.partial) resultText = '1 раунд из 2';
+
+    let resultText = 'Ожидание', resultClass = '';
+    if (mres.matchResult === 1) { resultText = `+ ${escapeHtml(m.teamA)}`; resultClass = 'win-a'; }
+    else if (mres.matchResult === -1) { resultText = `+ ${escapeHtml(m.teamB)}`; resultClass = 'win-b'; }
+    else if (mres.matchResult === 0) { resultText = 'Ничья'; resultClass = 'draw'; }
+    else if (mres.partial) { resultText = '1 раунд из 2'; resultClass = 'partial'; }
+
+    const mKey = isPlayoff ? `playoff-${playoffKey}` : matchKey(m.teamA, m.teamB);
+    const r1 = mres.r1, r2 = mres.r2;
+    const winnerA = mres.matchResult === 1;
+    const winnerB = mres.matchResult === -1;
+    const cellClass = (roundRes, side) => {
+      if (roundRes === null || roundRes === 0) return '';
+      const isWin = (roundRes === 1 && side === 'a') || (roundRes === -1 && side === 'b');
+      return isWin ? ' win-cell' : '';
+    };
+    const r1Label = roundWinnerLabel(r1);
+    const r2Label = roundWinnerLabel(r2);
 
     return `
       <div class="match-card ${mres.matchResult !== null ? ' played' : ''}"
            data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}"
+           data-mkey="${mKey}"
            ${isPlayoff ? `data-playoff="${playoffKey}"` : ''}>
         <div class="match-header">
           <span class="match-tour">${title}</span>
-          <span class="match-status">${resultText}</span>
+          <span class="match-status ${resultClass}">${resultText}</span>
         </div>
         <div class="match-teams-compact">
           <div class="rounds-caption">
-            <span>Команда</span>
+            <span>Живых игроков (0–5)</span>
             <span class="num"><span>Р1</span><span>Р2</span></span>
           </div>
-          <div class="team-line">
+          <div class="team-line ${winnerA ? 'winner-a' : ''}">
             <span class="team-label" title="${escapeHtml(m.teamA)}">${escapeHtml(m.teamA)}</span>
             <div class="inputs-pair">
-              <input type="number" class="score-input" min="0" max="5" value="${val('r1a')}" data-round="r1a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
-              <input type="number" class="score-input" min="0" max="5" value="${val('r2a')}" data-round="r2a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+              <input type="number" class="score-input${cellClass(r1, 'a')}" min="0" max="5" value="${val('r1a')}" data-round="r1a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+              <input type="number" class="score-input${cellClass(r2, 'a')}" min="0" max="5" value="${val('r2a')}" data-round="r2a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
             </div>
           </div>
-          <div class="team-line">
+          <div class="team-line ${winnerB ? 'winner-b' : ''}">
             <span class="team-label" title="${escapeHtml(m.teamB)}">${escapeHtml(m.teamB)}</span>
             <div class="inputs-pair">
-              <input type="number" class="score-input" min="0" max="5" value="${val('r1b')}" data-round="r1b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
-              <input type="number" class="score-input" min="0" max="5" value="${val('r2b')}" data-round="r2b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+              <input type="number" class="score-input${cellClass(r1, 'b')}" min="0" max="5" value="${val('r1b')}" data-round="r1b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+              <input type="number" class="score-input${cellClass(r2, 'b')}" min="0" max="5" value="${val('r2b')}" data-round="r2b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
             </div>
           </div>
+          <div class="round-legend">
+            <span>Р1: ${r1Label ? `<span class="r-res ${r1Label.cls}">${r1Label.text}</span>` : '—'}</span>
+            <span>Р2: ${r2Label ? `<span class="r-res ${r2Label.cls}">${r2Label.text}</span>` : '—'}</span>
+          </div>
+        </div>
+        <div class="timer-row">
+          ${renderTimerBlock(mKey, 1)}
+          ${renderTimerBlock(mKey, 2)}
         </div>
       </div>
     `;
@@ -715,6 +1317,8 @@
       matchesGrid.appendChild(wrapper.firstElementChild);
     });
     attachScoreHandlers(matchesGrid, false);
+    attachTimerHandlers(matchesGrid);
+    updateTimerDisplays();
   }
 
   function attachScoreHandlers(container, isPlayoff) {
@@ -746,38 +1350,26 @@
             if (a < b) scores[key] = r;
             else scores[key] = { r1a: r.r1b, r1b: r.r1a, r2a: r.r2b, r2b: r.r2a };
           }
-          const s = getScore(a, b);
-          const mres = computeMatch(s);
-          let resultText = 'Ожидание';
-          if (mres.matchResult === 1) resultText = `+ ${a}`;
-          else if (mres.matchResult === -1) resultText = `+ ${b}`;
-          else if (mres.matchResult === 0) resultText = 'Ничья';
-          else if (mres.partial) resultText = '1 раунд из 2';
-          card.classList.toggle('played', mres.matchResult !== null);
-          const statusEl = card.querySelector('.match-status');
-          if (statusEl) statusEl.textContent = resultText;
+          renderMatches();
           renderStandings();
-          renderPlayoff(); // обновить статус плей-офф (доступность финалов)
+          renderPlayoff();
           saveStateDebounced();
         }
       });
     });
   }
 
-  // ====== ПЛЕЙ-ОФФ: показываем только после завершения кругового этапа ======
   function renderPlayoff() {
     playoffGrid.innerHTML = '';
     if (teamNames.length < MIN_TEAMS) {
       playoffGrid.innerHTML = `<div class="empty-message">${isAdmin ? 'Добавьте минимум 2 отряда' : 'Турнир ещё не начался'}</div>`;
       return;
     }
-
     const roundRobinDone = isRoundRobinComplete(teamNames);
     if (!roundRobinDone) {
       playoffGrid.innerHTML = `<div class="playoff-wait">⏳ Плей-офф сформируется после завершения кругового этапа. Заполните оба раунда во всех матчах.</div>`;
       return;
     }
-
     const standings = calculateStandings(teamNames);
     const finalPair = standings.length >= 2 ? { teamA: standings[0].name, teamB: standings[1].name } : null;
     const thirdPair = standings.length >= 4 ? { teamA: standings[2].name, teamB: standings[3].name } : null;
@@ -818,6 +1410,8 @@
         });
       });
     }
+    attachTimerHandlers(playoffGrid);
+    updateTimerDisplays();
   }
 
   function renderStandings() {
@@ -880,8 +1474,8 @@
 
   function clearTeams() {
     if (!isAdmin || !teamNames.length) return;
-    if (!confirm('Очистить все отряды и результаты?')) return;
-    teamNames = []; scores = {}; playoff = {}; saveState(); renderAll();
+    if (!confirm('Очистить все отряды, результаты и таймеры?')) return;
+    teamNames = []; scores = {}; playoff = {}; timers = {}; saveState(); renderAll();
   }
 
   function randomize() {
@@ -891,19 +1485,32 @@
       const j = Math.floor(Math.random() * (i + 1));
       [teamNames[i], teamNames[j]] = [teamNames[j], teamNames[i]];
     }
-    scores = {}; playoff = {}; saveState(); renderAll(); showToast('Жребий');
+    scores = {}; playoff = {}; timers = {}; saveState(); renderAll(); showToast('Жребий');
   }
 
   function resetScores() {
     if (!isAdmin) return;
-    scores = {}; playoff = {}; saveState(); renderAll(); showToast('Счёт сброшен');
+    scores = {}; playoff = {}; timers = {}; saveState(); renderAll(); showToast('Счёт и таймеры сброшены');
+  }
+
+  function applyTime() {
+    if (!isAdmin) return;
+    const m = parseInt(defaultMinutesInput.value, 10) || 0;
+    const s = parseInt(defaultSecondsInput.value, 10) || 0;
+    const total = Math.max(5, m * 60 + s);
+    roundTimeSeconds = total;
+    for (const key of Object.keys(timers)) {
+      timers[key] = { secondsLeft: total, totalSeconds: total, running: false, endTime: 0 };
+    }
+    saveState(); renderAll();
+    showToast(`Время раунда: ${formatTime(total)}`);
   }
 
   toggleAdminBtn.addEventListener('click', () => {
     if (!isAdmin) {
       const pwd = prompt('Пароль администратора:');
       if (pwd === null) return;
-      if (checkAdminPassword(pwd)) { setAdmin(true); showToast('Админ'); }
+      if (checkAdminPassword(pwd)) { setAdmin(true); initAudio(); showToast('Админ'); }
       else showToast('Неверный пароль');
     } else { setAdmin(false); showToast('Вышли'); }
   });
@@ -913,7 +1520,21 @@
   randomizeBtn.addEventListener('click', randomize);
   resetScoresBtn.addEventListener('click', resetScores);
   clearTeamsBtn.addEventListener('click', clearTeams);
+  applyTimeBtn.addEventListener('click', applyTime);
+  resetTimersBtn.addEventListener('click', resetAllTimers);
+  testSoundBtn.addEventListener('click', () => { initAudio(); playSignal(); showToast('Сигнал!'); });
 
+  liveBtn.addEventListener('click', () => {
+    if (!isBroadcasting) startBroadcast();
+    else stopBroadcast();
+  });
+
+  streamToggleBtn.addEventListener('click', () => {
+    streamFloat.classList.toggle('collapsed');
+    streamToggleBtn.textContent = streamFloat.classList.contains('collapsed') ? '▸' : '▾';
+  });
+
+  startLocalTimerTick();
   setAdmin(false);
   initFirebase();
 </script>
