@@ -3,13 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0, viewport-fit=cover">
-  <title>Турнирная сетка · стрелки победителей</title>
+  <title>Круговая система · места 1–6</title>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       background: linear-gradient(145deg, #0b0f1c 0%, #1a1f33 100%);
@@ -18,7 +14,6 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
       min-height: 100vh;
       color: #e9eef3;
     }
@@ -34,7 +29,7 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 2rem;
+      gap: 1.8rem;
     }
 
     .header {
@@ -47,7 +42,7 @@
 
     h1 {
       font-weight: 700;
-      font-size: 2.4rem;
+      font-size: 2.2rem;
       letter-spacing: -0.5px;
       background: linear-gradient(to right, #ffffff, #cbd5e1);
       -webkit-background-clip: text;
@@ -63,7 +58,7 @@
       color: #0f172a;
       padding: 0.3rem 1.2rem;
       border-radius: 3rem;
-      font-size: 1.3rem;
+      font-size: 1.2rem;
       font-weight: 800;
       -webkit-text-fill-color: #0f172a;
       box-shadow: 0 8px 20px rgba(251, 191, 36, 0.5);
@@ -73,7 +68,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      gap: 1.2rem;
+      gap: 1rem;
       background: rgba(255, 255, 255, 0.03);
       border-radius: 2rem;
       padding: 1.2rem 1.5rem;
@@ -92,7 +87,7 @@
     .select-wrapper label {
       font-weight: 600;
       color: #94a3b8;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       text-transform: uppercase;
       letter-spacing: 0.7px;
     }
@@ -132,7 +127,7 @@
       font-size: 0.95rem;
       outline: none;
       flex: 3;
-      min-width: 180px;
+      min-width: 160px;
       transition: 0.25s;
     }
 
@@ -147,8 +142,8 @@
       font-weight: 700;
       border: none;
       border-radius: 2.5rem;
-      padding: 0.7rem 1.4rem;
-      font-size: 0.9rem;
+      padding: 0.7rem 1.3rem;
+      font-size: 0.85rem;
       letter-spacing: 0.3px;
       cursor: pointer;
       display: flex;
@@ -172,8 +167,17 @@
       box-shadow: none;
     }
 
-    .btn-outline:hover {
-      background: rgba(250, 204, 21, 0.08);
+    .btn-outline:hover { background: rgba(250, 204, 21, 0.08); }
+
+    .btn-random {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: white;
+      box-shadow: 0 8px 18px rgba(139, 92, 246, 0.4);
+    }
+
+    .btn-random:hover {
+      background: linear-gradient(135deg, #7c3aed, #db2777);
+      box-shadow: 0 12px 24px rgba(139, 92, 246, 0.6);
     }
 
     .teams-scroll {
@@ -181,7 +185,6 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 0.6rem;
-      margin-top: 0.2rem;
       background: rgba(0, 0, 0, 0.25);
       border-radius: 2rem;
       padding: 0.8rem 1.2rem;
@@ -197,14 +200,6 @@
       gap: 0.5rem;
       font-size: 0.9rem;
       font-weight: 500;
-      transition: 0.2s;
-    }
-
-    .team-chip span {
-      max-width: 130px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
     }
 
     .team-chip input {
@@ -218,165 +213,212 @@
       outline: none;
     }
 
-    .team-chip button {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      cursor: pointer;
-      font-size: 1.1rem;
-      padding: 0 0.2rem;
-      transition: 0.2s;
-    }
-
-    .team-chip button:hover {
-      color: #f87171;
-    }
-
-    .bracket-container {
+    /* Таблица матчей */
+    .matches-section {
       background: rgba(0, 0, 0, 0.25);
-      border-radius: 2.5rem;
-      padding: 1.8rem 1.5rem;
-      overflow-x: auto;
-      overflow-y: visible;
-      display: flex;
-      justify-content: flex-start;
+      border-radius: 2rem;
+      padding: 1.5rem;
       border: 1px solid rgba(255, 255, 255, 0.05);
-      position: relative;
     }
 
-    .bracket {
-      display: flex;
-      gap: 2.8rem;
-      align-items: flex-start;
-      padding: 0.8rem 1rem;
-      min-width: max-content;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .round {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-around;
-      gap: 1.4rem;
-      min-width: 180px;
-      position: relative;
-    }
-
-    .round-title {
-      text-align: center;
+    .section-title {
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 1.1rem;
       text-transform: uppercase;
       letter-spacing: 1.2px;
       color: #a5b4cb;
-      margin-bottom: 0.4rem;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 0.4rem 0.6rem;
-      border-radius: 2rem;
-      backdrop-filter: blur(10px);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    .match {
-      background: rgba(20, 26, 45, 0.75);
-      backdrop-filter: blur(14px);
-      border-radius: 1.3rem;
-      padding: 0.7rem 0.9rem;
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.8rem;
+    }
+
+    .match-card {
+      background: rgba(20, 26, 45, 0.85);
+      border-radius: 1.2rem;
+      padding: 0.8rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       display: flex;
       flex-direction: column;
+      gap: 0.5rem;
+      transition: 0.2s;
+    }
+
+    .match-card.played {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    .match-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .match-tour {
+      background: rgba(250, 204, 21, 0.15);
+      color: #facc15;
+      padding: 0.15rem 0.6rem;
+      border-radius: 1rem;
+      font-size: 0.7rem;
+    }
+
+    .match-row {
+      display: flex;
+      align-items: center;
       gap: 0.4rem;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      transition: all 0.25s;
-      box-shadow: 0 12px 22px -10px rgba(0,0,0,0.6);
-      position: relative;
     }
 
-    .match-winner {
-      border: 2px solid #facc15;
-      background: rgba(250, 204, 21, 0.06);
-      box-shadow: 0 0 25px rgba(250, 204, 21, 0.35);
-    }
-
-    .team-slot {
+    .match-team {
+      flex: 1;
+      background: #0b0f1c;
+      border-radius: 1rem;
+      padding: 0.45rem 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 500;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: #0b0f1c;
-      border-radius: 2rem;
-      padding: 0.45rem 0.9rem;
-      font-weight: 500;
-      font-size: 0.9rem;
-      border: 1px solid transparent;
+      min-width: 0;
     }
 
-    .team-name {
-      flex: 1;
-      white-space: nowrap;
+    .match-team span {
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
     }
 
-    .winner-badge {
-      background: #facc15;
-      color: #0f172a;
-      border-radius: 2rem;
-      padding: 0.15rem 0.7rem;
+    .score-input {
+      width: 42px;
+      background: #1e2538;
+      border: 1px solid #3b4256;
+      border-radius: 0.6rem;
+      color: #f1f5f9;
       font-weight: 700;
-      font-size: 0.7rem;
-      margin-left: 6px;
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 0.3rem 0.2rem;
+      outline: none;
+      transition: 0.2s;
     }
 
-    .select-winner-btn {
-      background: rgba(255,255,255,0.05);
-      border: 1px solid #4b5563;
-      color: #cbd5e1;
-      border-radius: 50%;
-      width: 26px;
-      height: 26px;
-      display: flex;
+    .score-input:focus {
+      border-color: #facc15;
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.25);
+    }
+
+    .match-vs {
+      color: #facc15;
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 0 0.2rem;
+    }
+
+    /* Таблица лидеров */
+    .standings-section {
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 2rem;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .standings-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 0.4rem;
+      font-size: 0.9rem;
+    }
+
+    .standings-table th {
+      text-align: left;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .standings-table td {
+      padding: 0.6rem 0.8rem;
+      background: rgba(20, 26, 45, 0.85);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .standings-table tr td:first-child {
+      border-top-left-radius: 1rem;
+      border-bottom-left-radius: 1rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .standings-table tr td:last-child {
+      border-top-right-radius: 1rem;
+      border-bottom-right-radius: 1rem;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .position-badge {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: 0.2s;
-      margin-left: 4px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 0.85rem;
     }
 
-    .select-winner-btn:hover {
-      background: #facc15;
-      color: #0f172a;
-      border-color: #facc15;
-      font-weight: bold;
+    .pos-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; box-shadow: 0 0 15px rgba(251, 191, 36, 0.6); }
+    .pos-2 { background: linear-gradient(135deg, #e5e7eb, #9ca3af); color: #0f172a; box-shadow: 0 0 15px rgba(229, 231, 235, 0.5); }
+    .pos-3 { background: linear-gradient(135deg, #fb923c, #ea580c); color: #0f172a; box-shadow: 0 0 15px rgba(251, 146, 60, 0.5); }
+    .pos-4 { background: rgba(255,255,255,0.08); color: #cbd5e1; }
+    .pos-5 { background: rgba(255,255,255,0.08); color: #cbd5e1; }
+    .pos-6 { background: rgba(255,255,255,0.08); color: #cbd5e1; }
+    .pos-other { background: rgba(255,255,255,0.05); color: #94a3b8; }
+
+    .standings-table tr.top-1 td { border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.06); }
+    .standings-table tr.top-2 td { border-color: rgba(229, 231, 235, 0.3); }
+    .standings-table tr.top-3 td { border-color: rgba(251, 146, 60, 0.3); }
+
+    .team-cell-name {
+      font-weight: 600;
+      color: #f1f5f9;
     }
 
-    .empty-slot {
-      color: #5f6b7c;
+    .pts-cell {
+      font-weight: 800;
+      color: #facc15;
+      font-size: 1rem;
+    }
+
+    .medal {
+      font-size: 1rem;
+      margin-right: 0.3rem;
+    }
+
+    .empty-message {
+      color: #64748b;
+      text-align: center;
+      padding: 2rem;
       font-style: italic;
     }
 
-    /* SVG линии соединяют матчи */
-    .connector-svg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 10;
-    }
-
     @media (max-width: 750px) {
-      .glass-panel {
-        padding: 1.5rem;
-      }
-      .controls-grid {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .team-list-editor {
-        flex-direction: column;
-        align-items: stretch;
-      }
+      .glass-panel { padding: 1.5rem; }
+      .controls-grid { flex-direction: column; align-items: stretch; }
+      .team-list-editor { flex-direction: column; align-items: stretch; }
+      h1 { font-size: 1.6rem; }
     }
   </style>
 </head>
@@ -384,8 +426,8 @@
 <div class="glass-panel">
   <div class="header">
     <h1>
-      🏆 ТУРНИРНАЯ СЕТКА
-      <span class="badge" id="teamCountDisplay">16</span>
+      🏆 КРУГОВОЙ ТУРНИР
+      <span class="badge" id="teamCountDisplay">6</span>
     </h1>
   </div>
 
@@ -393,29 +435,41 @@
     <div class="select-wrapper">
       <label>⚙️ Команд</label>
       <select id="teamCountSelect">
+        <option value="2">2</option>
+        <option value="3">3</option>
         <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6" selected>6</option>
+        <option value="7">7</option>
         <option value="8">8</option>
-        <option value="16" selected>16</option>
-        <option value="24">24</option>
-        <option value="30">30</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
       </select>
     </div>
 
     <div class="team-list-editor">
       <input type="text" id="newTeamNameInput" placeholder="Название новой команды" maxlength="30" />
       <button class="btn" id="addTeamBtn">➕ Добавить</button>
+      <button class="btn btn-random" id="randomizeBtn">🎲 Случайный сброс</button>
       <button class="btn btn-outline" id="resetDefaultBtn">🔄 По умолчанию</button>
-      <button class="btn" id="generateBracketBtn">📋 Обновить сетку</button>
+      <button class="btn" id="resetScoresBtn">🧹 Сбросить счёт</button>
     </div>
   </div>
 
   <div class="teams-scroll" id="teamChipsContainer"></div>
 
-  <div class="bracket-container" id="bracketContainer">
-    <div class="bracket" id="bracketRoot"></div>
+  <div class="matches-section">
+    <div class="section-title">⚽ Матчи · каждый играет с каждым</div>
+    <div class="matches-grid" id="matchesGrid"></div>
   </div>
-  <div style="color:#7f8ea3; font-size:0.8rem; text-align:center; margin-top:0.2rem;">
-    💡 Нажмите 👑 чтобы выбрать победителя. Стрелки показывают путь победителей.
+
+  <div class="standings-section">
+    <div class="section-title">🏅 Итоговая таблица · места 1–6</div>
+    <div id="standingsContainer"></div>
+  </div>
+
+  <div style="color:#7f8ea3; font-size:0.8rem; text-align:center;">
+    💡 Введите счёт в матчах — таблица и места обновятся автоматически. Победа = 3 очка, ничья = 1 очко.
   </div>
 </div>
 
@@ -423,307 +477,280 @@
   (function() {
     // ---------- СОСТОЯНИЕ ----------
     let teamNames = [];
-    let currentTeamCount = 16;
-    let winners = new Map(); // "roundIndex-matchIndex" -> teamName
+    let currentTeamCount = 6;
+    let scores = new Map(); // "teamA|teamB" -> { a: number, b: number }
 
     const teamCountSelect = document.getElementById('teamCountSelect');
     const teamCountDisplay = document.getElementById('teamCountDisplay');
     const newTeamNameInput = document.getElementById('newTeamNameInput');
     const addTeamBtn = document.getElementById('addTeamBtn');
+    const randomizeBtn = document.getElementById('randomizeBtn');
     const resetDefaultBtn = document.getElementById('resetDefaultBtn');
-    const generateBracketBtn = document.getElementById('generateBracketBtn');
-    const bracketRoot = document.getElementById('bracketRoot');
+    const resetScoresBtn = document.getElementById('resetScoresBtn');
     const teamChipsContainer = document.getElementById('teamChipsContainer');
+    const matchesGrid = document.getElementById('matchesGrid');
+    const standingsContainer = document.getElementById('standingsContainer');
 
     // ---------- УТИЛИТЫ ----------
     function getDefaultNames(count) {
       return Array.from({ length: count }, (_, i) => `Команда ${i + 1}`);
     }
 
+    function escapeHtml(text) {
+      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
     function syncTeamNamesToCount(newCount) {
       const old = [...teamNames];
-      if (old.length !== newCount || old.length === 0) {
-        const defaults = getDefaultNames(newCount);
-        const updated = [];
-        for (let i = 0; i < newCount; i++) {
-          if (i < old.length && old[i] && old[i].trim() !== '') {
-            updated.push(old[i]);
-          } else {
-            updated.push(defaults[i]);
-          }
+      const defaults = getDefaultNames(newCount);
+      const updated = [];
+      for (let i = 0; i < newCount; i++) {
+        if (i < old.length && old[i] && old[i].trim() !== '') {
+          updated.push(old[i]);
+        } else {
+          updated.push(defaults[i]);
         }
-        teamNames = updated;
       }
-      if (teamNames.length !== newCount) {
-        teamNames = getDefaultNames(newCount);
-      }
+      teamNames = updated;
     }
 
     function updateCountDisplay() {
       teamCountDisplay.textContent = currentTeamCount;
     }
 
-    function resetWinners() {
-      winners.clear();
+    function resetScores() {
+      scores.clear();
     }
 
-    function getTotalRounds(teamCount) {
-      if (teamCount <= 1) return 0;
-      let pow = 1, rounds = 0;
-      while (pow < teamCount) { pow *= 2; rounds++; }
-      return rounds;
+    function matchKey(a, b) {
+      // Нормализуем ключ: сортируем имена, чтобы "A|B" и "B|A" были одинаковыми
+      return a < b ? `${a}|${b}` : `${b}|${a}`;
     }
 
-    function buildBracketStructure(teamCount, names) {
-      if (!names || names.length !== teamCount) names = getDefaultNames(teamCount);
-      const totalRounds = getTotalRounds(teamCount);
-      if (totalRounds === 0) return [];
+    function getScore(a, b) {
+      const key = matchKey(a, b);
+      if (scores.has(key)) return scores.get(key);
+      return { a: '', b: '' };
+    }
 
-      let firstRoundSize = 1;
-      while (firstRoundSize < teamCount) firstRoundSize *= 2;
-      const firstRoundMatches = firstRoundSize / 2;
-      const participants = [...names];
-      while (participants.length < firstRoundSize) participants.push(null);
-
-      const rounds = [];
-      const round0 = [];
-      for (let i = 0; i < firstRoundMatches; i++) {
-        round0.push({
-          teamA: participants[2 * i],
-          teamB: participants[2 * i + 1],
-          matchIndex: i,
-          roundIndex: 0
-        });
+    function setScore(a, b, scoreA, scoreB) {
+      const key = matchKey(a, b);
+      // Сохраняем в правильном порядке относительно a и b
+      const va = parseInt(scoreA, 10);
+      const vb = parseInt(scoreB, 10);
+      if (isNaN(va) && isNaN(vb)) {
+        scores.delete(key);
+      } else {
+        scores.set(key, { a: isNaN(va) ? 0 : va, b: isNaN(vb) ? 0 : vb });
       }
-      rounds.push(round0);
+      renderStandings();
+    }
 
-      for (let r = 1; r < totalRounds; r++) {
-        const prevCount = rounds[r - 1].length;
-        const current = [];
-        for (let m = 0; m < prevCount / 2; m++) {
-          current.push({ teamA: null, teamB: null, matchIndex: m, roundIndex: r });
+    // ---------- ГЕНЕРАЦИЯ МАТЧЕЙ (круговая система) ----------
+    function generateMatches(names) {
+      const matches = [];
+      const n = names.length;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          matches.push({ teamA: names[i], teamB: names[j] });
         }
-        rounds.push(current);
       }
-      return rounds;
+      return matches;
     }
 
-    function getWinnerForMatch(roundIdx, matchIdx, teamA, teamB) {
-      const key = `${roundIdx}-${matchIdx}`;
-      if (winners.has(key)) return winners.get(key);
-      if (teamA && !teamB) return teamA;
-      if (!teamA && teamB) return teamB;
-      return null;
-    }
+    // ---------- РАСЧЁТ ТАБЛИЦЫ ----------
+    function calculateStandings(names) {
+      const stats = new Map();
+      names.forEach(name => {
+        stats.set(name, { name, played: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0, gd: 0, pts: 0 });
+      });
 
-    function propagateWinners(rounds) {
-      for (let r = 0; r < rounds.length - 1; r++) {
-        const curr = rounds[r];
-        const next = rounds[r + 1];
-        for (let i = 0; i < curr.length; i += 2) {
-          const m1 = curr[i];
-          const m2 = curr[i + 1];
-          const nextIdx = Math.floor(i / 2);
-          if (nextIdx < next.length) {
-            next[nextIdx].teamA = getWinnerForMatch(r, m1.matchIndex, m1.teamA, m1.teamB);
-            next[nextIdx].teamB = getWinnerForMatch(r, m2.matchIndex, m2.teamA, m2.teamB);
+      const n = names.length;
+      for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+          const a = names[i];
+          const b = names[j];
+          const key = matchKey(a, b);
+          if (!scores.has(key)) continue;
+          const s = scores.get(key);
+          // Определяем, кто реально "a" в сохранённом матче
+          let scoreA, scoreB;
+          if (a < b) { scoreA = s.a; scoreB = s.b; }
+          else { scoreA = s.b; scoreB = s.a; }
+
+          const sa = stats.get(a);
+          const sb = stats.get(b);
+          sa.played++; sb.played++;
+          sa.gf += scoreA; sa.ga += scoreB;
+          sb.gf += scoreB; sb.ga += scoreA;
+
+          if (scoreA > scoreB) {
+            sa.wins++; sb.losses++;
+            sa.pts += 3;
+          } else if (scoreA < scoreB) {
+            sb.wins++; sa.losses++;
+            sb.pts += 3;
+          } else {
+            sa.draws++; sb.draws++;
+            sa.pts += 1; sb.pts += 1;
           }
         }
       }
+
+      const list = Array.from(stats.values());
+      list.forEach(s => { s.gd = s.gf - s.ga; });
+
+      // Сортировка: очки, разница мячей, забитые мячи, имя
+      list.sort((x, y) => {
+        if (y.pts !== x.pts) return y.pts - x.pts;
+        if (y.gd !== x.gd) return y.gd - x.gd;
+        if (y.gf !== x.gf) return y.gf - x.gf;
+        return x.name.localeCompare(y.name);
+      });
+      return list;
     }
 
-    function escapeHtml(text) {
-      return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-    }
-
-    function setWinner(roundIdx, matchIdx, teamName) {
-      if (!teamName) return;
-      const key = `${roundIdx}-${matchIdx}`;
-      winners.set(key, teamName);
-      for (let [k] of winners) {
-        const [rStr] = k.split('-');
-        if (parseInt(rStr, 10) > roundIdx) winners.delete(k);
+    // ---------- РЕНДЕР МАТЧЕЙ ----------
+    function renderMatches() {
+      const matches = generateMatches(teamNames);
+      matchesGrid.innerHTML = '';
+      if (matches.length === 0) {
+        matchesGrid.innerHTML = '<div class="empty-message">Добавьте команды для генерации матчей</div>';
+        return;
       }
-      renderBracket();
-    }
 
-    // ---------- ОТРИСОВКА СТРЕЛОК (SVG) ----------
-    function drawConnectors() {
-      // Удаляем старый SVG если есть
-      const oldSvg = document.getElementById('connectorSvg');
-      if (oldSvg) oldSvg.remove();
-
-      const bracketEl = document.getElementById('bracketRoot');
-      if (!bracketEl) return;
-      
-      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      svg.id = 'connectorSvg';
-      svg.classList.add('connector-svg');
-      svg.style.position = 'absolute';
-      svg.style.top = '0';
-      svg.style.left = '0';
-      svg.style.width = '100%';
-      svg.style.height = '100%';
-      svg.style.pointerEvents = 'none';
-      svg.style.zIndex = '10';
-      
-      bracketEl.style.position = 'relative';
-      bracketEl.appendChild(svg);
-
-      const rounds = document.querySelectorAll('.round');
-      if (rounds.length < 2) return;
-
-      // Для каждой пары соседних раундов рисуем линии от матча-источника к целевому матчу
-      for (let r = 0; r < rounds.length - 1; r++) {
-        const currentRound = rounds[r];
-        const nextRound = rounds[r + 1];
-        const currentMatches = currentRound.querySelectorAll('.match');
-        const nextMatches = nextRound.querySelectorAll('.match');
-        
-        if (currentMatches.length === 0 || nextMatches.length === 0) continue;
-
-        // Проходим по матчам текущего раунда парами (i и i+1)
-        for (let i = 0; i < currentMatches.length; i += 2) {
-          const matchA = currentMatches[i];
-          const matchB = currentMatches[i + 1];
-          if (!matchA || !matchB) continue;
-          
-          const targetMatchIndex = Math.floor(i / 2);
-          const targetMatch = nextMatches[targetMatchIndex];
-          if (!targetMatch) continue;
-
-          // Получаем прямоугольники
-          const rectA = matchA.getBoundingClientRect();
-          const rectB = matchB.getBoundingClientRect();
-          const rectTarget = targetMatch.getBoundingClientRect();
-          const containerRect = bracketEl.getBoundingClientRect();
-
-          // Координаты относительно bracketEl
-          const ax = rectA.right - containerRect.left;
-          const ay = rectA.top + rectA.height/2 - containerRect.top;
-          const bx = rectB.right - containerRect.left;
-          const by = rectB.top + rectB.height/2 - containerRect.top;
-          const tx = rectTarget.left - containerRect.left;
-          const ty = rectTarget.top + rectTarget.height/2 - containerRect.top;
-
-          // Рисуем линию от матча A к целевому
-          drawCurvedLine(svg, ax, ay, tx, ty, '#facc15', '0.9');
-          // Рисуем линию от матча B к целевому
-          drawCurvedLine(svg, bx, by, tx, ty, '#facc15', '0.9');
+      matches.forEach(m => {
+        const key = matchKey(m.teamA, m.teamB);
+        const s = scores.has(key) ? scores.get(key) : null;
+        // Определяем сохранённые значения в правильном порядке относительно m.teamA / m.teamB
+        let valA = '', valB = '';
+        if (s) {
+          if (m.teamA < m.teamB) { valA = s.a; valB = s.b; }
+          else { valA = s.b; valB = s.a; }
         }
-      }
-    }
+        const played = s !== null;
 
-    function drawCurvedLine(svg, x1, y1, x2, y2, color, opacity) {
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      const midX = (x1 + x2) / 2;
-      const d = `M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}`;
-      path.setAttribute('d', d);
-      path.setAttribute('stroke', color);
-      path.setAttribute('stroke-width', '2.2');
-      path.setAttribute('fill', 'none');
-      path.setAttribute('stroke-linecap', 'round');
-      path.setAttribute('opacity', opacity);
-      path.setAttribute('stroke-dasharray', '6 4');
-      path.setAttribute('filter', 'drop-shadow(0 0 5px rgba(250,204,21,0.7))');
-      
-      // Добавляем стрелку на конце
-      const arrowId = `arrow-${Date.now()}-${Math.random()}`;
-      const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
-      const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
-      marker.setAttribute('id', arrowId);
-      marker.setAttribute('markerWidth', '8');
-      marker.setAttribute('markerHeight', '8');
-      marker.setAttribute('refX', '4');
-      marker.setAttribute('refY', '4');
-      marker.setAttribute('orient', 'auto');
-      const arrowPoly = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-      arrowPoly.setAttribute('points', '0,0 8,4 0,8');
-      arrowPoly.setAttribute('fill', color);
-      marker.appendChild(arrowPoly);
-      defs.appendChild(marker);
-      svg.appendChild(defs);
-      
-      path.setAttribute('marker-end', `url(#${arrowId})`);
-      svg.appendChild(path);
-    }
-
-    // ---------- РЕНДЕРИНГ СЕТКИ ----------
-    function renderBracket() {
-      if (!teamNames.length || currentTeamCount === 0) {
-        bracketRoot.innerHTML = '<div style="color:#94a3b8; padding:2rem;">Нет команд</div>';
-        return;
-      }
-      const rounds = buildBracketStructure(currentTeamCount, teamNames);
-      if (!rounds.length) {
-        bracketRoot.innerHTML = '<div style="color:#94a3b8;">Недостаточно команд</div>';
-        return;
-      }
-      propagateWinners(rounds);
-
-      const totalRounds = rounds.length;
-      const roundNames = [];
-      if (totalRounds === 1) roundNames.push("Финал");
-      else if (totalRounds === 2) { roundNames.push("Полуфиналы"); roundNames.push("Финал"); }
-      else if (totalRounds === 3) { roundNames.push("1/4 финала"); roundNames.push("Полуфиналы"); roundNames.push("Финал"); }
-      else if (totalRounds === 4) { roundNames.push("1/8 финала"); roundNames.push("1/4 финала"); roundNames.push("Полуфиналы"); roundNames.push("Финал"); }
-      else if (totalRounds === 5) { roundNames.push("1/16 финала"); roundNames.push("1/8 финала"); roundNames.push("1/4 финала"); roundNames.push("Полуфиналы"); roundNames.push("Финал"); }
-      else { for (let i=0;i<totalRounds;i++) roundNames.push(`Раунд ${i+1}`); }
-
-      bracketRoot.innerHTML = '';
-      rounds.forEach((round, rIdx) => {
-        const roundDiv = document.createElement('div');
-        roundDiv.className = 'round';
-        const title = document.createElement('div');
-        title.className = 'round-title';
-        title.textContent = roundNames[rIdx] || `Раунд ${rIdx+1}`;
-        roundDiv.appendChild(title);
-
-        round.forEach(match => {
-          const matchDiv = document.createElement('div');
-          matchDiv.className = 'match';
-          const winnerKey = `${rIdx}-${match.matchIndex}`;
-          const currentWinner = getWinnerForMatch(rIdx, match.matchIndex, match.teamA, match.teamB);
-          if (currentWinner) matchDiv.classList.add('match-winner');
-
-          const createSlot = (team, isTeamA) => {
-            const slot = document.createElement('div');
-            slot.className = 'team-slot';
-            const name = team || '———';
-            slot.innerHTML = `<span class="team-name ${!team ? 'empty-slot' : ''}">${escapeHtml(name)}</span>`;
-            if (team && currentWinner === team) {
-              slot.innerHTML += '<span class="winner-badge">👑</span>';
-            }
-            if (team && !currentWinner && ((isTeamA && match.teamB) || (!isTeamA && match.teamA))) {
-              const btn = document.createElement('button');
-              btn.className = 'select-winner-btn';
-              btn.innerHTML = '👑';
-              btn.title = 'Выбрать победителем';
-              btn.onclick = (e) => { e.stopPropagation(); setWinner(rIdx, match.matchIndex, team); };
-              slot.appendChild(btn);
-            } else if (team && !currentWinner && ((isTeamA && !match.teamB) || (!isTeamA && !match.teamA))) {
-              if (!winners.has(winnerKey)) setWinner(rIdx, match.matchIndex, team);
-            }
-            return slot;
-          };
-
-          matchDiv.appendChild(createSlot(match.teamA, true));
-          matchDiv.appendChild(createSlot(match.teamB, false));
-          roundDiv.appendChild(matchDiv);
-        });
-        bracketRoot.appendChild(roundDiv);
+        const card = document.createElement('div');
+        card.className = 'match-card' + (played ? ' played' : '');
+        card.innerHTML = `
+          <div class="match-header">
+            <span class="match-tour">Матч</span>
+            <span>${played ? '✅ Сыгран' : '⏳ Ожидает'}</span>
+          </div>
+          <div class="match-row">
+            <div class="match-team">
+              <span>${escapeHtml(m.teamA)}</span>
+              <input type="number" class="score-input" min="0" max="99" value="${valA}" data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}" data-side="a" placeholder="0">
+            </div>
+            <span class="match-vs">:</span>
+            <div class="match-team">
+              <input type="number" class="score-input" min="0" max="99" value="${valB}" data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}" data-side="b" placeholder="0">
+              <span style="text-align:right">${escapeHtml(m.teamB)}</span>
+            </div>
+          </div>
+        `;
+        matchesGrid.appendChild(card);
       });
 
-      // Рисуем соединительные линии после отрисовки DOM
-      setTimeout(drawConnectors, 20);
+      // Обработчики ввода счёта
+      matchesGrid.querySelectorAll('.score-input').forEach(input => {
+        input.addEventListener('input', function() {
+          const a = this.dataset.a;
+          const b = this.dataset.b;
+          const side = this.dataset.side;
+          const inputA = matchesGrid.querySelector(`.score-input[data-a="${CSS.escape(a)}"][data-b="${CSS.escape(b)}"][data-side="a"]`);
+          const inputB = matchesGrid.querySelector(`.score-input[data-a="${CSS.escape(a)}"][data-b="${CSS.escape(b)}"][data-side="b"]`);
+          if (!inputA || !inputB) return;
+          const va = inputA.value;
+          const vb = inputB.value;
+          setScore(a, b, va, vb);
+          // Обновляем стиль карточки
+          const card = this.closest('.match-card');
+          if (card) {
+            const hasAny = va !== '' || vb !== '';
+            card.classList.toggle('played', hasAny);
+            const statusEl = card.querySelector('.match-header span:last-child');
+            if (statusEl) statusEl.textContent = hasAny ? '✅ Сыгран' : '⏳ Ожидает';
+          }
+        });
+      });
     }
 
-    // Обновление при изменении размера окна
-    window.addEventListener('resize', () => {
-      if (bracketRoot.children.length > 0) {
-        drawConnectors();
+    // ---------- РЕНДЕР ТАБЛИЦЫ ----------
+    function renderStandings() {
+      const standings = calculateStandings(teamNames);
+      if (standings.length === 0) {
+        standingsContainer.innerHTML = '<div class="empty-message">Нет команд</div>';
+        return;
       }
-    });
+
+      // Показываем места 1–6, остальных (если >6 команд) — в конце
+      const top = standings.slice(0, 6);
+      const rest = standings.slice(6);
+
+      const renderRow = (s, idx) => {
+        const place = idx + 1;
+        let posClass = 'pos-other';
+        let medal = '';
+        if (place === 1) { posClass = 'pos-1'; medal = '🥇'; }
+        else if (place === 2) { posClass = 'pos-2'; medal = '🥈'; }
+        else if (place === 3) { posClass = 'pos-3'; medal = '🥉'; }
+        else if (place === 4) { posClass = 'pos-4'; }
+        else if (place === 5) { posClass = 'pos-5'; }
+        else if (place === 6) { posClass = 'pos-6'; }
+
+        const rowClass = place <= 3 ? `top-${place}` : '';
+        return `
+          <tr class="${rowClass}">
+            <td><span class="position-badge ${posClass}">${place}</span></td>
+            <td><span class="team-cell-name">${medal}${escapeHtml(s.name)}</span></td>
+            <td>${s.played}</td>
+            <td>${s.wins}</td>
+            <td>${s.draws}</td>
+            <td>${s.losses}</td>
+            <td>${s.gf}:${s.ga}</td>
+            <td>${s.gd > 0 ? '+' : ''}${s.gd}</td>
+            <td class="pts-cell">${s.pts}</td>
+          </tr>
+        `;
+      };
+
+      let html = `
+        <table class="standings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Команда</th>
+              <th>И</th>
+              <th>В</th>
+              <th>Н</th>
+              <th>П</th>
+              <th>Голы</th>
+              <th>±</th>
+              <th>Очки</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${top.map((s, i) => renderRow(s, i)).join('')}
+          </tbody>
+        </table>
+      `;
+
+      if (rest.length > 0) {
+        html += `
+          <div style="margin-top:1rem; color:#94a3b8; font-size:0.8rem; text-transform:uppercase; letter-spacing:1px; padding-left:0.5rem;">
+            Остальные команды
+          </div>
+          <table class="standings-table" style="margin-top:0.5rem;">
+            <tbody>
+              ${rest.map((s, i) => renderRow(s, i + 6)).join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      standingsContainer.innerHTML = html;
+    }
 
     // ---------- ЧИПСЫ КОМАНД ----------
     function renderTeamChips() {
@@ -735,62 +762,49 @@
         chip.innerHTML = `
           <span>${index + 1}.</span>
           <input type="text" value="${escapeHtml(name)}" data-index="${index}" class="team-name-input" maxlength="30" />
-          <button class="delete-team-btn" data-index="${index}" title="Удалить команду">✕</button>
         `;
         teamChipsContainer.appendChild(chip);
       });
 
       document.querySelectorAll('.team-name-input').forEach(input => {
-        input.addEventListener('input', function(e) {
+        input.addEventListener('input', function() {
           const idx = parseInt(this.dataset.index, 10);
           if (!isNaN(idx) && idx < teamNames.length) {
-            teamNames[idx] = this.value.trim() === '' ? `Команда ${idx+1}` : this.value.trim();
-            renderBracket();
+            const oldName = teamNames[idx];
+            const newName = this.value.trim() === '' ? `Команда ${idx + 1}` : this.value.trim();
+            teamNames[idx] = newName;
+            // Пересобираем ключи scores: заменяем старое имя на новое
+            const newScores = new Map();
+            for (const [key, val] of scores.entries()) {
+              const [a, b] = key.split('|');
+              const na = a === oldName ? newName : a;
+              const nb = b === oldName ? newName : b;
+              newScores.set(matchKey(na, nb), val);
+            }
+            scores = newScores;
+            renderMatches();
+            renderStandings();
           }
-        });
-      });
-
-      document.querySelectorAll('.delete-team-btn').forEach(btn => {
-        btn.addEventListener('click', function(e) {
-          const idx = parseInt(this.dataset.index, 10);
-          if (isNaN(idx) || teamNames.length <= 2) {
-            alert("Минимум 2 команды.");
-            return;
-          }
-          teamNames.splice(idx, 1);
-          currentTeamCount = teamNames.length;
-          teamCountSelect.value = currentTeamCount;
-          syncTeamNamesToCount(currentTeamCount);
-          resetWinners();
-          renderTeamChips();
-          renderBracket();
-          updateCountDisplay();
         });
       });
     }
 
-    function fullRefresh() {
-      syncTeamNamesToCount(currentTeamCount);
-      resetWinners();
-      renderTeamChips();
-      renderBracket();
-      updateCountDisplay();
-    }
-
+    // ---------- ДЕЙСТВИЯ ----------
     function onTeamCountChange() {
       const newCount = parseInt(teamCountSelect.value, 10);
-      if (isNaN(newCount) || newCount < 2) return;
+      if (isNaN(newCount) || newCount < 2 || newCount > 10) return;
       currentTeamCount = newCount;
       syncTeamNamesToCount(currentTeamCount);
-      resetWinners();
+      resetScores();
       renderTeamChips();
-      renderBracket();
+      renderMatches();
+      renderStandings();
       updateCountDisplay();
     }
 
     function addTeam() {
-      if (currentTeamCount >= 30) {
-        alert('Максимум 30 команд.');
+      if (currentTeamCount >= 10) {
+        alert('Максимум 10 команд.');
         return;
       }
       let name = newTeamNameInput.value.trim();
@@ -798,38 +812,54 @@
       teamNames.push(name);
       currentTeamCount = teamNames.length;
       teamCountSelect.value = currentTeamCount;
-      resetWinners();
       renderTeamChips();
-      renderBracket();
+      renderMatches();
+      renderStandings();
       updateCountDisplay();
       newTeamNameInput.value = '';
     }
 
     function resetToDefault() {
       teamNames = getDefaultNames(currentTeamCount);
-      resetWinners();
+      resetScores();
       renderTeamChips();
-      renderBracket();
+      renderMatches();
+      renderStandings();
+    }
+
+    function randomize() {
+      // Случайный сброс: перемешиваем названия команд и сбрасываем счёт
+      const shuffled = [...teamNames];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      teamNames = shuffled;
+      resetScores();
+      renderTeamChips();
+      renderMatches();
+      renderStandings();
     }
 
     function initialize() {
-      currentTeamCount = 16;
-      teamCountSelect.value = '16';
-      teamNames = getDefaultNames(16);
-      resetWinners();
+      currentTeamCount = 6;
+      teamCountSelect.value = '6';
+      teamNames = getDefaultNames(6);
+      resetScores();
       renderTeamChips();
-      renderBracket();
+      renderMatches();
+      renderStandings();
       updateCountDisplay();
     }
 
     teamCountSelect.addEventListener('change', onTeamCountChange);
     addTeamBtn.addEventListener('click', addTeam);
     resetDefaultBtn.addEventListener('click', resetToDefault);
-    generateBracketBtn.addEventListener('click', () => {
-      syncTeamNamesToCount(currentTeamCount);
-      resetWinners();
-      renderTeamChips();
-      renderBracket();
+    randomizeBtn.addEventListener('click', randomize);
+    resetScoresBtn.addEventListener('click', () => {
+      resetScores();
+      renderMatches();
+      renderStandings();
     });
     newTeamNameInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') addTeam();
