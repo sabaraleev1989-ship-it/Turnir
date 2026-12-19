@@ -13,7 +13,7 @@
         radial-gradient(circle at 85% 100%, rgba(234, 179, 8, 0.12), transparent 50%),
         linear-gradient(160deg, #0a0c0a 0%, #141a14 45%, #1c241c 100%);
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      padding: 0.7rem;
+      padding: 0.4rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -41,241 +41,289 @@
       background: rgba(18, 24, 18, 0.82);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
-      border-radius: 1.4rem;
-      box-shadow: 0 35px 55px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(234, 179, 8, 0.12);
-      padding: 1rem 0.7rem 1.3rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(234, 179, 8, 0.12);
+      padding: 0.6rem 0.5rem 0.7rem;
       max-width: 1450px;
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.55rem;
     }
 
-    .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.6rem; }
-    .brand { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+    .header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; }
+    .brand { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
 
     .brand-logo {
-      width: 44px; height: 44px; border-radius: 50%;
+      width: 34px; height: 34px; border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ef4444, #991b1b 70%);
       display: flex; align-items: center; justify-content: center;
-      font-size: 1.3rem;
-      box-shadow: 0 0 25px rgba(239, 68, 68, 0.55), inset 0 0 0 2px rgba(234, 179, 8, 0.6);
+      font-size: 1rem;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.5), inset 0 0 0 2px rgba(234, 179, 8, 0.6);
       flex-shrink: 0;
-      animation: pulseGlow 2.4s ease-in-out infinite;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 22px rgba(239, 68, 68, 0.45), inset 0 0 0 2px rgba(234, 179, 8, 0.6); }
-      50% { box-shadow: 0 0 38px rgba(239, 68, 68, 0.85), inset 0 0 0 2px rgba(234, 179, 8, 0.9); }
-    }
-
-    .brand-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; }
+    .brand-text { display: flex; flex-direction: column; gap: 0.05rem; min-width: 0; }
 
     h1 {
-      font-weight: 900; font-size: 1.2rem; letter-spacing: -0.4px;
+      font-weight: 900; font-size: 0.98rem; letter-spacing: -0.3px;
       background: linear-gradient(to right, #ffffff, #facc15 60%, #ef4444);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
       line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    .brand-sub { font-size: 0.62rem; color: #9ca98f; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 600; }
+    .brand-sub { font-size: 0.52rem; color: #9ca98f; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; }
 
     .badge {
       background: linear-gradient(135deg, #eab308, #b45309);
-      color: #141a14; padding: 0.15rem 0.65rem; border-radius: 3rem;
-      font-size: 0.8rem; font-weight: 900; -webkit-text-fill-color: #141a14;
-      box-shadow: 0 8px 20px rgba(234, 179, 8, 0.45);
-      white-space: nowrap; display: inline-block; margin-left: 0.3rem;
+      color: #141a14; padding: 0.1rem 0.5rem; border-radius: 3rem;
+      font-size: 0.68rem; font-weight: 900; -webkit-text-fill-color: #141a14;
+      box-shadow: 0 5px 12px rgba(234, 179, 8, 0.4);
+      white-space: nowrap; display: inline-block; margin-left: 0.25rem;
     }
 
-    .status-group { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+    .status-group { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; }
 
-    .online-status {
-      display: flex; align-items: center; gap: 0.35rem;
-      font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
-      padding: 0.3rem 0.6rem; border-radius: 2rem;
+    .online-status, .viewers-badge {
+      display: flex; align-items: center; gap: 0.25rem;
+      font-size: 0.54rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px;
+      padding: 0.2rem 0.45rem; border-radius: 2rem;
       background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08);
     }
+    .viewers-badge { color: #b8c4b0; }
 
-    .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #6b7280; box-shadow: 0 0 8px rgba(107,114,128,0.6); }
-    .online-status.is-online .online-dot { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation: blink 1.6s infinite; }
+    .online-dot { width: 6px; height: 6px; border-radius: 50%; background: #6b7280; }
+    .online-status.is-online .online-dot { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
     .online-status.is-online { color: #22c55e; border-color: rgba(34,197,94,0.35); }
-    .online-status.is-offline .online-dot { background: #f59e0b; box-shadow: 0 0 8px #f59e0b; }
+    .online-status.is-offline .online-dot { background: #f59e0b; }
     .online-status.is-offline { color: #f59e0b; border-color: rgba(245,158,11,0.35); }
 
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-    .viewers-badge {
-      display: flex; align-items: center; gap: 0.3rem;
-      font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
-      padding: 0.3rem 0.6rem; border-radius: 2rem;
-      background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08);
-      color: #b8c4b0;
+    .reglament-info {
+      display: flex; flex-wrap: wrap; gap: 0.3rem;
+      background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(234, 179, 8, 0.12);
+      border-radius: 0.6rem; padding: 0.35rem 0.5rem;
+      font-size: 0.56rem; color: #b8c4b0; line-height: 1.3;
     }
+    .reglament-info strong { color: #eab308; }
 
     .role-banner {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap;
-      background: rgba(234, 179, 8, 0.07); border: 1px solid rgba(234, 179, 8, 0.25);
-      border-radius: 0.9rem; padding: 0.55rem 0.8rem; font-size: 0.72rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; flex-wrap: wrap;
+      background: rgba(234, 179, 8, 0.06); border: 1px solid rgba(234, 179, 8, 0.22);
+      border-radius: 0.6rem; padding: 0.3rem 0.5rem; font-size: 0.6rem;
     }
     .role-banner .role-text { color: #d7e0d2; font-weight: 500; }
     .role-banner strong { color: #eab308; }
 
-    .reglament-info {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(234, 179, 8, 0.15);
-      border-radius: 0.9rem; padding: 0.6rem 0.8rem;
-      font-size: 0.66rem; color: #b8c4b0;
-    }
-    .reglament-info span { display: inline-flex; align-items: center; gap: 0.25rem; }
-    .reglament-info strong { color: #eab308; }
-
-    .admin-panel { display: flex; flex-direction: column; gap: 0.8rem; background: rgba(234, 179, 8, 0.05); border: 1px solid rgba(234, 179, 8, 0.15); border-radius: 1.2rem; padding: 0.8rem; }
+    .admin-panel { display: flex; flex-direction: column; gap: 0.5rem; background: rgba(234, 179, 8, 0.04); border: 1px solid rgba(234, 179, 8, 0.12); border-radius: 0.8rem; padding: 0.5rem; }
     .admin-panel.hidden { display: none; }
-    .team-list-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+    .team-list-editor { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; }
 
     .team-list-editor input {
-      background: #101710; border: 1px solid #33402f; border-radius: 2.5rem;
-      padding: 0.6rem 0.9rem; color: #f1f5f0; font-weight: 500; font-size: 0.85rem;
-      outline: none; flex: 1 1 140px; min-width: 120px; transition: 0.25s;
+      background: #101710; border: 1px solid #33402f; border-radius: 2rem;
+      padding: 0.4rem 0.7rem; color: #f1f5f0; font-weight: 500; font-size: 0.72rem;
+      outline: none; flex: 1 1 120px; min-width: 100px;
     }
     .team-list-editor input::placeholder { color: #6b7a64; }
-    .team-list-editor input:focus { border-color: #eab308; box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.25); }
+    .team-list-editor input:focus { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.22); }
 
     .btn {
       background: linear-gradient(135deg, #eab308, #b45309);
-      color: #141a14; font-weight: 800; border: none; border-radius: 2.5rem;
-      padding: 0.6rem 0.9rem; font-size: 0.7rem; letter-spacing: 0.3px;
-      cursor: pointer; display: flex; align-items: center; gap: 4px;
-      transition: all 0.2s; box-shadow: 0 8px 18px rgba(234, 179, 8, 0.3);
+      color: #141a14; font-weight: 800; border: none; border-radius: 2rem;
+      padding: 0.4rem 0.65rem; font-size: 0.58rem; letter-spacing: 0.2px;
+      cursor: pointer; display: flex; align-items: center; gap: 3px;
+      transition: all 0.2s; box-shadow: 0 5px 12px rgba(234, 179, 8, 0.25);
       white-space: nowrap; text-transform: uppercase;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(234, 179, 8, 0.55); filter: brightness(1.08); }
-    .btn-outline { background: transparent; border: 2px solid #eab308; color: #eab308; box-shadow: none; }
-    .btn-outline:hover { background: rgba(234, 179, 8, 0.1); }
-    .btn-random { background: linear-gradient(135deg, #dc2626, #7f1d1d); color: white; box-shadow: 0 8px 18px rgba(220, 38, 38, 0.4); }
-    .btn-danger { background: transparent; border: 2px solid #f87171; color: #f87171; box-shadow: none; }
-    .btn-danger:hover { background: rgba(248, 113, 113, 0.12); }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-outline { background: transparent; border: 1.5px solid #eab308; color: #eab308; box-shadow: none; }
+    .btn-random { background: linear-gradient(135deg, #dc2626, #7f1d1d); color: white; }
+    .btn-danger { background: transparent; border: 1.5px solid #f87171; color: #f87171; box-shadow: none; }
 
-    .teams-scroll { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(234, 179, 8, 0.1); border-radius: 1rem; padding: 0.6rem 0.7rem; min-height: 46px; }
-    .teams-empty { color: #6b7a64; font-style: italic; font-size: 0.78rem; padding: 0.2rem 0.4rem; }
+    .teams-scroll {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem;
+      background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(234, 179, 8, 0.08);
+      border-radius: 0.7rem; padding: 0.4rem 0.5rem; min-height: 34px;
+    }
+    .teams-empty { color: #6b7a64; font-style: italic; font-size: 0.66rem; }
 
     .team-chip {
       background: linear-gradient(135deg, #1c241c, #232e22);
       border: 1px solid #3d4a39; border-radius: 2rem;
-      padding: 0.3rem 0.4rem 0.3rem 0.7rem;
-      display: flex; align-items: center; gap: 0.35rem;
-      font-size: 0.78rem; font-weight: 600; transition: 0.2s;
+      padding: 0.2rem 0.3rem 0.2rem 0.55rem;
+      display: flex; align-items: center; gap: 0.25rem;
+      font-size: 0.66rem; font-weight: 600;
     }
-    .team-chip:hover { border-color: #eab308; box-shadow: 0 0 14px rgba(234, 179, 8, 0.25); }
-    .team-chip .chip-index { color: #eab308; font-size: 0.68rem; font-weight: 800; }
-    .team-chip .chip-name { color: #f1f5f0; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .team-chip button { background: none; border: none; color: #8b9a84; cursor: pointer; font-size: 0.85rem; padding: 0.05rem 0.3rem; border-radius: 50%; transition: 0.2s; line-height: 1; }
-    .team-chip button:hover { color: #f87171; background: rgba(248, 113, 113, 0.15); }
+    .team-chip .chip-index { color: #eab308; font-size: 0.58rem; font-weight: 800; }
+    .team-chip .chip-name { color: #f1f5f0; max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .team-chip button { background: none; border: none; color: #8b9a84; cursor: pointer; font-size: 0.72rem; padding: 0 0.2rem; line-height: 1; }
+    .team-chip button:hover { color: #f87171; }
 
-    .section { background: rgba(0, 0, 0, 0.32); border-radius: 1.2rem; padding: 0.8rem 0.7rem; border: 1px solid rgba(234, 179, 8, 0.12); position: relative; }
-    .section::before { content: ''; position: absolute; top: 0; left: 0.8rem; right: 0.8rem; height: 2px; background: linear-gradient(90deg, transparent, #eab308, #dc2626, transparent); border-radius: 2px; }
+    .section {
+      background: rgba(0, 0, 0, 0.3); border-radius: 0.8rem; padding: 0.5rem 0.45rem;
+      border: 1px solid rgba(234, 179, 8, 0.1); position: relative;
+    }
+    .section::before {
+      content: ''; position: absolute; top: 0; left: 0.6rem; right: 0.6rem; height: 2px;
+      background: linear-gradient(90deg, transparent, #eab308, #dc2626, transparent); border-radius: 2px;
+    }
 
     .section-title {
-      font-weight: 800; font-size: 0.82rem; text-transform: uppercase;
-      letter-spacing: 1px; color: #eab308; margin-bottom: 0.7rem;
-      display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap;
+      font-weight: 800; font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #eab308; margin-bottom: 0.45rem;
+      display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap;
     }
-    .section-hint { font-size: 0.62rem; color: #8b9a84; font-weight: 500; letter-spacing: 0.2px; text-transform: none; }
+    .section-hint { font-size: 0.54rem; color: #8b9a84; font-weight: 500; letter-spacing: 0.1px; text-transform: none; }
 
-    .matches-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.7rem; }
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 0.45rem;
+    }
 
     .match-card {
       background: linear-gradient(150deg, rgba(28, 36, 28, 0.95), rgba(20, 26, 20, 0.95));
-      border-radius: 1rem; padding: 0.7rem 0.75rem;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; flex-direction: column; gap: 0.5rem;
-      transition: 0.2s; position: relative; overflow: hidden;
+      border-radius: 0.7rem;
+      padding: 0.45rem 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex; flex-direction: column; gap: 0.3rem;
+      position: relative; overflow: hidden;
     }
-    .match-card::after { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: linear-gradient(180deg, #eab308, #dc2626); opacity: 0.4; }
-    .match-card.played { border-color: rgba(34, 197, 94, 0.55); background: linear-gradient(150deg, rgba(20, 45, 25, 0.95), rgba(15, 30, 18, 0.95)); }
+    .match-card::after {
+      content: ''; position: absolute; top: 0; left: 0; width: 2.5px; height: 100%;
+      background: linear-gradient(180deg, #eab308, #dc2626); opacity: 0.4;
+    }
+    .match-card.played {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: linear-gradient(150deg, rgba(20, 45, 25, 0.95), rgba(15, 30, 18, 0.95));
+    }
     .match-card.played::after { background: linear-gradient(180deg, #22c55e, #15803d); opacity: 1; }
 
-    .match-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.64rem; color: #9ca98f; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .match-tour { background: rgba(234, 179, 8, 0.15); color: #eab308; padding: 0.1rem 0.5rem; border-radius: 1rem; font-size: 0.58rem; }
-
-    .team-title {
-      background: #0c110c; border-radius: 0.7rem; padding: 0.45rem 0.6rem;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      font-weight: 800; font-size: 0.88rem; color: #f1f5f0;
-      line-height: 1.2; white-space: normal; word-break: break-word;
+    .match-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.54rem; color: #9ca98f; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.4px;
+      padding-left: 0.2rem;
+    }
+    .match-tour {
+      background: rgba(234, 179, 8, 0.14); color: #eab308;
+      padding: 0.05rem 0.35rem; border-radius: 0.8rem; font-size: 0.5rem;
+    }
+    .match-status {
+      max-width: 62%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      font-size: 0.52rem;
     }
 
-    /* Таблица раундов: 2 колонки для раундов + колонка команды */
-    .rounds-grid {
-      display: grid;
-      grid-template-columns: 26px 1fr 1fr;
-      gap: 0.3rem;
-      align-items: center;
-      background: #0c110c;
-      border-radius: 0.7rem;
-      padding: 0.45rem 0.55rem;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+    .match-teams-compact { display: flex; flex-direction: column; gap: 0.25rem; }
+
+    .team-line {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.35rem;
+      background: #0c110c; border-radius: 0.5rem;
+      padding: 0.28rem 0.4rem 0.28rem 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      min-height: 30px;
     }
-    .rounds-head {
-      font-size: 0.58rem; font-weight: 800; color: #eab308;
-      text-transform: uppercase; letter-spacing: 0.5px;
-      text-align: center;
+
+    .team-line .team-label {
+      flex: 1 1 auto; min-width: 0;
+      color: #f1f5f0; font-weight: 700; font-size: 0.72rem;
+      line-height: 1.15;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .rounds-team {
-      font-size: 0.7rem; font-weight: 800; color: #9ca98f;
-      text-align: center; text-transform: uppercase;
-    }
+
+    .inputs-pair { display: flex; gap: 0.2rem; flex-shrink: 0; }
 
     .score-input {
-      width: 100%; min-width: 0;
-      background: #1a221a; border: 1px solid #3d4a39; border-radius: 0.5rem;
-      color: #eab308; font-weight: 900; font-size: 0.92rem; text-align: center;
-      padding: 0.35rem 0.1rem; outline: none; transition: 0.2s;
+      width: 36px; min-width: 36px; flex: 0 0 36px;
+      background: #1a221a; border: 1px solid #3d4a39; border-radius: 0.4rem;
+      color: #eab308; font-weight: 900; font-size: 0.78rem; text-align: center;
+      padding: 0.25rem 0.05rem; outline: none;
+      -moz-appearance: textfield;
     }
-    .score-input:focus { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.3); }
-    .score-input:disabled { opacity: 0.7; cursor: not-allowed; }
+    .score-input::-webkit-outer-spin-button, .score-input::-webkit-inner-spin-button {
+      -webkit-appearance: none; margin: 0;
+    }
+    .score-input:focus { border-color: #eab308; box-shadow: 0 0 0 1.5px rgba(234, 179, 8, 0.3); }
+    .score-input:disabled { opacity: 0.65; }
 
-    .playoff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.7rem; }
-    .playoff-card { background: linear-gradient(150deg, rgba(40, 30, 10, 0.9), rgba(25, 20, 10, 0.95)); border: 1px solid rgba(234, 179, 8, 0.35); border-radius: 1rem; padding: 0.7rem; display: flex; flex-direction: column; gap: 0.45rem; }
-    .playoff-card h4 { font-size: 0.76rem; color: #eab308; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 0.15rem; }
+    .rounds-caption {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.48rem; color: #6b7a64; text-transform: uppercase;
+      letter-spacing: 0.3px; padding: 0 0.15rem 0 0.2rem;
+    }
+    .rounds-caption .num { display: inline-flex; gap: 0.2rem; }
+    .rounds-caption .num span { width: 36px; text-align: center; }
 
-    .standings-table { width: 100%; border-collapse: separate; border-spacing: 0 0.3rem; font-size: 0.74rem; }
-    .standings-table th { text-align: left; padding: 0.35rem 0.4rem; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.6px; color: #9ca98f; font-weight: 700; }
-    .standings-table td { padding: 0.45rem 0.4rem; background: linear-gradient(150deg, rgba(28, 36, 28, 0.9), rgba(20, 26, 20, 0.9)); border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: #e8ede6; }
-    .standings-table tr td:first-child { border-top-left-radius: 0.7rem; border-bottom-left-radius: 0.7rem; border-left: 1px solid rgba(255,255,255,0.05); }
-    .standings-table tr td:last-child { border-top-right-radius: 0.7rem; border-bottom-right-radius: 0.7rem; border-right: 1px solid rgba(255,255,255,0.05); }
+    .playoff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.5rem; }
+    .playoff-card {
+      background: linear-gradient(150deg, rgba(40, 30, 10, 0.9), rgba(25, 20, 10, 0.95));
+      border: 1px solid rgba(234, 179, 8, 0.3);
+      border-radius: 0.7rem; padding: 0.45rem;
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .playoff-card h4 { font-size: 0.62rem; color: #eab308; text-transform: uppercase; letter-spacing: 0.6px; }
 
-    .position-badge { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; font-weight: 900; font-size: 0.7rem; }
-    .pos-1 { background: linear-gradient(135deg, #facc15, #b45309); color: #141a14; box-shadow: 0 0 16px rgba(250, 204, 21, 0.65); }
-    .pos-2 { background: linear-gradient(135deg, #d1d5db, #6b7280); color: #141a14; box-shadow: 0 0 14px rgba(209, 213, 219, 0.5); }
-    .pos-3 { background: linear-gradient(135deg, #fb923c, #9a3412); color: #141a14; box-shadow: 0 0 14px rgba(251, 146, 60, 0.55); }
+    .playoff-wait {
+      color: #9ca98f; font-size: 0.62rem; font-style: italic;
+      padding: 0.5rem; text-align: center;
+      background: rgba(0,0,0,0.25); border-radius: 0.5rem;
+      border: 1px dashed rgba(234, 179, 8, 0.2);
+    }
+
+    .standings-table { width: 100%; border-collapse: separate; border-spacing: 0 0.22rem; font-size: 0.64rem; }
+    .standings-table th {
+      text-align: left; padding: 0.25rem 0.3rem; font-size: 0.52rem;
+      text-transform: uppercase; letter-spacing: 0.4px; color: #9ca98f; font-weight: 700;
+    }
+    .standings-table td {
+      padding: 0.35rem 0.3rem;
+      background: linear-gradient(150deg, rgba(28, 36, 28, 0.9), rgba(20, 26, 20, 0.9));
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #e8ede6;
+    }
+    .standings-table tr td:first-child { border-top-left-radius: 0.5rem; border-bottom-left-radius: 0.5rem; border-left: 1px solid rgba(255,255,255,0.05); }
+    .standings-table tr td:last-child { border-top-right-radius: 0.5rem; border-bottom-right-radius: 0.5rem; border-right: 1px solid rgba(255,255,255,0.05); }
+
+    .position-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 22px; height: 22px; border-radius: 50%; font-weight: 900; font-size: 0.6rem;
+    }
+    .pos-1 { background: linear-gradient(135deg, #facc15, #b45309); color: #141a14; }
+    .pos-2 { background: linear-gradient(135deg, #d1d5db, #6b7280); color: #141a14; }
+    .pos-3 { background: linear-gradient(135deg, #fb923c, #9a3412); color: #141a14; }
     .pos-4, .pos-5, .pos-6, .pos-other { background: rgba(255,255,255,0.07); color: #cbd5c8; }
-    .standings-table tr.top-1 td { border-color: rgba(250, 204, 21, 0.45); background: linear-gradient(150deg, rgba(60, 48, 10, 0.7), rgba(30, 26, 10, 0.7)); }
-    .standings-table tr.top-2 td { border-color: rgba(209, 213, 219, 0.35); }
-    .standings-table tr.top-3 td { border-color: rgba(251, 146, 60, 0.35); }
+
+    .standings-table tr.top-1 td { border-color: rgba(250, 204, 21, 0.4); background: linear-gradient(150deg, rgba(60, 48, 10, 0.7), rgba(30, 26, 10, 0.7)); }
+    .standings-table tr.top-2 td { border-color: rgba(209, 213, 219, 0.3); }
+    .standings-table tr.top-3 td { border-color: rgba(251, 146, 60, 0.3); }
 
     .team-cell-name { font-weight: 700; color: #f1f5f0; }
-    .pts-cell { font-weight: 900; color: #eab308; font-size: 0.85rem; }
-    .empty-message { color: #6b7a64; text-align: center; padding: 1.2rem; font-style: italic; font-size: 0.8rem; }
+    .pts-cell { font-weight: 900; color: #eab308; font-size: 0.74rem; }
+    .empty-message { color: #6b7a64; text-align: center; padding: 0.8rem; font-style: italic; font-size: 0.68rem; }
 
-    .footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; padding-top: 0.4rem; border-top: 1px solid rgba(234, 179, 8, 0.12); color: #8b9a84; font-size: 0.66rem; }
-    .footer-credit { display: flex; align-items: center; gap: 0.3rem; font-weight: 600; color: #b8c4b0; }
-    .footer-credit .scorpion { font-size: 0.95rem; filter: drop-shadow(0 0 6px rgba(234, 179, 8, 0.6)); }
-    .footer-credit strong { color: #eab308; letter-spacing: 0.3px; }
+    .footer {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem;
+      padding-top: 0.3rem; border-top: 1px solid rgba(234, 179, 8, 0.1);
+      color: #8b9a84; font-size: 0.54rem;
+    }
+    .footer-credit { display: flex; align-items: center; gap: 0.25rem; font-weight: 600; color: #b8c4b0; }
+    .footer-credit strong { color: #eab308; letter-spacing: 0.2px; }
 
-    .toast { position: fixed; bottom: 0.9rem; left: 50%; transform: translateX(-50%) translateY(120%); background: #1c241c; color: #f1f5f0; padding: 0.55rem 0.9rem; border-radius: 2rem; border: 1px solid #eab308; font-weight: 600; font-size: 0.74rem; box-shadow: 0 10px 30px rgba(0,0,0,0.6); transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); z-index: 999; }
+    .toast {
+      position: fixed; bottom: 0.6rem; left: 50%; transform: translateX(-50%) translateY(120%);
+      background: #1c241c; color: #f1f5f0; padding: 0.45rem 0.75rem; border-radius: 2rem;
+      border: 1px solid #eab308; font-weight: 600; font-size: 0.62rem;
+      transition: transform 0.3s; z-index: 999;
+    }
     .toast.show { transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 750px) {
-      .glass-panel { padding: 0.8rem 0.6rem 1.1rem; border-radius: 1.1rem; }
-      h1 { font-size: 1.05rem; }
-      .brand-logo { width: 38px; height: 38px; font-size: 1.1rem; }
+    @media (max-width: 480px) {
+      .glass-panel { padding: 0.5rem 0.4rem 0.6rem; }
+      h1 { font-size: 0.88rem; }
+      .brand-logo { width: 30px; height: 30px; font-size: 0.9rem; }
       .matches-grid { grid-template-columns: 1fr; }
-      .footer { flex-direction: column; text-align: center; }
-      .standings-table { font-size: 0.68rem; }
-      .standings-table th, .standings-table td { padding: 0.35rem 0.3rem; }
-      .position-badge { width: 24px; height: 24px; font-size: 0.65rem; }
+      .score-input { width: 34px; min-width: 34px; flex-basis: 34px; font-size: 0.74rem; }
+      .rounds-caption .num span { width: 34px; }
     }
   </style>
 </head>
@@ -286,45 +334,43 @@
       <div class="brand-logo">🎯</div>
       <div class="brand-text">
         <h1>СТРАЙКБОЛ СОЧИ ПУЛЬС <span class="badge" id="teamCountDisplay">0</span></h1>
-        <div class="brand-sub">CQB · 2 раунда × 5 мин · Круговой + плей-офф</div>
+        <div class="brand-sub">CQB · 2×5 · Круговой + плей-офф</div>
       </div>
     </div>
     <div class="status-group">
-      <div class="viewers-badge" id="viewersBadge" title="Зрителей онлайн">
-        👁 <span id="viewersCount">1</span>
-      </div>
+      <div class="viewers-badge" title="Зрителей онлайн">👁 <span id="viewersCount">1</span></div>
       <div class="online-status" id="onlineStatus">
         <span class="online-dot"></span>
-        <span id="onlineText">Подключение…</span>
+        <span id="onlineText">…</span>
       </div>
     </div>
   </div>
 
   <div class="reglament-info">
-    <span><strong>Формат:</strong> 2 раунда × 5 мин (смена сторон)</span>
-    <span><strong>Раунд:</strong> больше оставшихся игроков (3:2, 0:5, 2:2)</span>
-    <span><strong>Матч:</strong> победа = 3 очка, ничья = 1 очко</span>
+    <span><strong>2×5 мин</strong> · смена сторон</span>
+    <span><strong>Раунд:</strong> оставшиеся игроки (3:2, 0:5, 2:2)</span>
+    <span><strong>Матч:</strong> победа 3 · ничья 1 · поражение 0</span>
   </div>
 
   <div class="role-banner">
     <div class="role-text" id="roleText">Загрузка…</div>
-    <button class="btn btn-outline" id="toggleAdminBtn" style="padding:0.4rem 0.8rem; font-size:0.65rem;">🔑 Войти как админ</button>
+    <button class="btn btn-outline" id="toggleAdminBtn">🔑 Админ</button>
   </div>
 
   <div class="admin-panel hidden" id="adminPanel">
     <div class="team-list-editor">
       <input type="text" id="newTeamNameInput" placeholder="Название отряда" maxlength="30" />
       <button class="btn" id="addTeamBtn">➕ В бой</button>
-      <button class="btn btn-random" id="randomizeBtn">🎲 Жеребьёвка</button>
-      <button class="btn btn-outline" id="resetScoresBtn">🧹 Сброс счёта</button>
-      <button class="btn btn-danger" id="clearTeamsBtn">🗑 Расформировать</button>
+      <button class="btn btn-random" id="randomizeBtn">🎲 Жребий</button>
+      <button class="btn btn-outline" id="resetScoresBtn">🧹 Сброс</button>
+      <button class="btn btn-danger" id="clearTeamsBtn">🗑 Очистить</button>
     </div>
     <div class="teams-scroll" id="teamChipsContainer"></div>
   </div>
 
   <div class="section">
     <div class="section-title">
-      ⚔️ Боевые выходы · каждый с каждым
+      ⚔️ Боевые выходы
       <span class="section-hint">В протокол — оставшиеся игроки (3:2, 0:5, 2:2)</span>
     </div>
     <div class="matches-grid" id="matchesGrid"></div>
@@ -332,26 +378,23 @@
 
   <div class="section">
     <div class="section-title">
-      🏆 Плей-офф · финалы
-      <span class="section-hint">Формируется после кругового этапа</span>
+      🏆 Плей-офф
+      <span class="section-hint">Финал и матч за 3-е место · после кругового этапа</span>
     </div>
     <div class="playoff-grid" id="playoffGrid"></div>
   </div>
 
   <div class="section">
     <div class="section-title">
-      🏅 Рейтинг отрядов · места 1–6
-      <span class="section-hint">В = 3 очка · Н = 1 очко · П = 0</span>
+      🏅 Рейтинг · места 1–6
+      <span class="section-hint">В = 3 · Н = 1 · П = 0</span>
     </div>
     <div id="standingsContainer"></div>
   </div>
 
   <div class="footer">
-    <div>💡 Регламент: 2 раунда × 5 мин, смена сторон. Раунд — кто больше оставил игроков. Матч — кто выиграл больше раундов.</div>
-    <div class="footer-credit">
-      <span class="scorpion">🦂</span>
-      Создатель приложения: <strong>СК «Скорпион»</strong>
-    </div>
+    <div>💡 CQB: 2 раунда × 5 мин. Раунд — кто больше оставил игроков. Матч — кто выиграл больше раундов.</div>
+    <div class="footer-credit">🦂 Создатель приложения: <strong>СК «Скорпион»</strong></div>
   </div>
 </div>
 
@@ -406,7 +449,7 @@
   function showToast(msg) {
     toastEl.textContent = msg;
     toastEl.classList.add('show');
-    setTimeout(() => toastEl.classList.remove('show'), 2400);
+    setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
   function escapeHtml(text) {
@@ -458,9 +501,7 @@
       onDisconnect(meRef).remove();
       setInterval(() => { if (db) set(meRef, { timestamp: Date.now() }).catch(() => {}); }, 20000);
       window.addEventListener('beforeunload', () => { if (db) set(meRef, null).catch(() => {}); });
-    } catch (e) {
-      console.error(e); setOnlineStatus(false);
-    }
+    } catch (e) { console.error(e); setOnlineStatus(false); }
   }
 
   async function saveState() {
@@ -479,14 +520,14 @@
   }
 
   let saveTimer = null;
-  function saveStateDebounced() { clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 400); }
+  function saveStateDebounced() { clearTimeout(saveTimer); saveTimer = setTimeout(saveState, 350); }
 
   function setAdmin(v) {
     isAdmin = v;
     adminPanel.classList.toggle('hidden', !isAdmin);
-    toggleAdminBtn.textContent = isAdmin ? '👤 Выйти из админа' : '🔑 Войти как админ';
-    if (isAdmin) roleText.innerHTML = '<strong>Режим администратора</strong> · вы управляете отрядами и раундами';
-    else roleText.innerHTML = 'Режим просмотра · вы видите результаты онлайн. <strong>Только админ может менять счёт.</strong>';
+    toggleAdminBtn.textContent = isAdmin ? '👤 Выйти' : '🔑 Админ';
+    if (isAdmin) roleText.innerHTML = '<strong>Админ</strong> · управление отрядами и раундами';
+    else roleText.innerHTML = 'Просмотр · <strong>только админ меняет счёт</strong>';
     renderAll();
   }
 
@@ -528,6 +569,20 @@
     if (roundsA > roundsB) matchResult = 1;
     else if (roundsA < roundsB) matchResult = -1;
     return { roundsA, roundsB, matchResult };
+  }
+
+  // Проверка, завершён ли круговой этап: все матчи сыграны (оба раунда заполнены)
+  function isRoundRobinComplete(names) {
+    if (names.length < MIN_TEAMS) return false;
+    const matches = generateMatches(names);
+    if (matches.length === 0) return false;
+    for (const m of matches) {
+      const s = getScore(m.teamA, m.teamB);
+      if (!s) return false;
+      const mres = computeMatch(s);
+      if (mres.matchResult === null) return false; // матч не завершён (не оба раунда)
+    }
+    return true;
   }
 
   function calculateStandings(names) {
@@ -572,7 +627,7 @@
   function renderTeamChips() {
     teamChipsContainer.innerHTML = '';
     if (!teamNames.length) {
-      teamChipsContainer.innerHTML = '<div class="teams-empty">Отряды ещё не зарегистрированы.</div>';
+      teamChipsContainer.innerHTML = '<div class="teams-empty">Отряды не зарегистрированы</div>';
       return;
     }
     teamNames.forEach((name, index) => {
@@ -604,40 +659,44 @@
     }
   }
 
-  function renderSimpleMatchCard(m, s, options = {}) {
+  function renderCompactCard(m, s, options = {}) {
     const { title = 'Выход', isPlayoff = false, playoffKey = null } = options;
     const val = (k) => (s && s[k] !== null && s[k] !== undefined) ? s[k] : '';
     const mres = computeMatch(s);
     let resultText = 'Ожидание';
-    if (mres.matchResult === 1) resultText = `Победа: ${escapeHtml(m.teamA)}`;
-    else if (mres.matchResult === -1) resultText = `Победа: ${escapeHtml(m.teamB)}`;
-    else if (mres.matchResult === 0) resultText = 'Ничья в матче';
-    else if (mres.partial) resultText = 'Заполнен 1 раунд из 2';
+    if (mres.matchResult === 1) resultText = `+ ${escapeHtml(m.teamA)}`;
+    else if (mres.matchResult === -1) resultText = `+ ${escapeHtml(m.teamB)}`;
+    else if (mres.matchResult === 0) resultText = 'Ничья';
+    else if (mres.partial) resultText = '1 раунд из 2';
 
     return `
-      <div class="match-card ${mres.matchResult !== null ? ' played' : ''}" ${isPlayoff ? `data-playoff="${playoffKey}"` : ''}>
+      <div class="match-card ${mres.matchResult !== null ? ' played' : ''}"
+           data-a="${escapeHtml(m.teamA)}" data-b="${escapeHtml(m.teamB)}"
+           ${isPlayoff ? `data-playoff="${playoffKey}"` : ''}>
         <div class="match-header">
           <span class="match-tour">${title}</span>
           <span class="match-status">${resultText}</span>
         </div>
-
-        <div class="team-title">${escapeHtml(m.teamA)}</div>
-
-        <div class="rounds-grid">
-          <div></div>
-          <div class="rounds-head">Раунд 1</div>
-          <div class="rounds-head">Раунд 2</div>
-
-          <div class="rounds-team">A</div>
-          <input type="number" class="score-input" min="0" max="5" value="${val('r1a')}" data-round="r1a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
-          <input type="number" class="score-input" min="0" max="5" value="${val('r2a')}" data-round="r2a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
-
-          <div class="rounds-team">B</div>
-          <input type="number" class="score-input" min="0" max="5" value="${val('r1b')}" data-round="r1b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
-          <input type="number" class="score-input" min="0" max="5" value="${val('r2b')}" data-round="r2b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+        <div class="match-teams-compact">
+          <div class="rounds-caption">
+            <span>Команда</span>
+            <span class="num"><span>Р1</span><span>Р2</span></span>
+          </div>
+          <div class="team-line">
+            <span class="team-label" title="${escapeHtml(m.teamA)}">${escapeHtml(m.teamA)}</span>
+            <div class="inputs-pair">
+              <input type="number" class="score-input" min="0" max="5" value="${val('r1a')}" data-round="r1a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+              <input type="number" class="score-input" min="0" max="5" value="${val('r2a')}" data-round="r2a" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+            </div>
+          </div>
+          <div class="team-line">
+            <span class="team-label" title="${escapeHtml(m.teamB)}">${escapeHtml(m.teamB)}</span>
+            <div class="inputs-pair">
+              <input type="number" class="score-input" min="0" max="5" value="${val('r1b')}" data-round="r1b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+              <input type="number" class="score-input" min="0" max="5" value="${val('r2b')}" data-round="r2b" placeholder="0" ${isAdmin ? '' : 'disabled'}>
+            </div>
+          </div>
         </div>
-
-        <div class="team-title">${escapeHtml(m.teamB)}</div>
       </div>
     `;
   }
@@ -645,84 +704,80 @@
   function renderMatches() {
     matchesGrid.innerHTML = '';
     if (teamNames.length < MIN_TEAMS) {
-      matchesGrid.innerHTML = `<div class="empty-message">${isAdmin ? 'Добавьте минимум 2 отряда, чтобы начать боевые выходы' : 'Турнир ещё не начался. Ожидайте.'}</div>`;
+      matchesGrid.innerHTML = `<div class="empty-message">${isAdmin ? 'Добавьте минимум 2 отряда' : 'Турнир ещё не начался'}</div>`;
       return;
     }
     const matches = generateMatches(teamNames);
     matches.forEach(m => {
       const s = getScore(m.teamA, m.teamB);
       const wrapper = document.createElement('div');
-      wrapper.innerHTML = renderSimpleMatchCard(m, s, { title: 'Выход' });
+      wrapper.innerHTML = renderCompactCard(m, s, { title: 'Выход' });
       matchesGrid.appendChild(wrapper.firstElementChild);
     });
-    attachScoreHandlers(matchesGrid, false, null);
+    attachScoreHandlers(matchesGrid, false);
   }
 
-  function attachScoreHandlers(container, isPlayoff, playoffKey) {
+  function attachScoreHandlers(container, isPlayoff) {
     if (!isAdmin) return;
     container.querySelectorAll('.score-input').forEach(input => {
       input.addEventListener('input', () => {
         const card = input.closest('.match-card');
         if (!card) return;
+        const a = card.dataset.a;
+        const b = card.dataset.b;
+        if (!a || !b) return;
+        const get = (r) => {
+          const el = card.querySelector(`.score-input[data-round="${r}"]`);
+          if (!el || el.value === '') return null;
+          const n = parseInt(el.value, 10);
+          return isNaN(n) ? null : n;
+        };
+        const r = { r1a: get('r1a'), r1b: get('r1b'), r2a: get('r2a'), r2b: get('r2b') };
+        const allEmpty = r.r1a === null && r.r1b === null && r.r2a === null && r.r2b === null;
         if (isPlayoff) {
-          handlePlayoffInput(card, playoffKey);
+          const key = card.dataset.playoff;
+          if (allEmpty) delete playoff[key]; else playoff[key] = r;
+          saveStateDebounced();
+          renderPlayoff();
         } else {
-          handleMatchInput(card);
+          const key = matchKey(a, b);
+          if (allEmpty) delete scores[key];
+          else {
+            if (a < b) scores[key] = r;
+            else scores[key] = { r1a: r.r1b, r1b: r.r1a, r2a: r.r2b, r2b: r.r2a };
+          }
+          const s = getScore(a, b);
+          const mres = computeMatch(s);
+          let resultText = 'Ожидание';
+          if (mres.matchResult === 1) resultText = `+ ${a}`;
+          else if (mres.matchResult === -1) resultText = `+ ${b}`;
+          else if (mres.matchResult === 0) resultText = 'Ничья';
+          else if (mres.partial) resultText = '1 раунд из 2';
+          card.classList.toggle('played', mres.matchResult !== null);
+          const statusEl = card.querySelector('.match-status');
+          if (statusEl) statusEl.textContent = resultText;
+          renderStandings();
+          renderPlayoff(); // обновить статус плей-офф (доступность финалов)
+          saveStateDebounced();
         }
       });
     });
   }
 
-  function readRounds(card) {
-    const get = (r) => {
-      const el = card.querySelector(`.score-input[data-round="${r}"]`);
-      if (!el || el.value === '') return null;
-      const n = parseInt(el.value, 10);
-      return isNaN(n) ? null : n;
-    };
-    return { r1a: get('r1a'), r1b: get('r1b'), r2a: get('r2a'), r2b: get('r2b') };
-  }
-
-  function handleMatchInput(card) {
-    const titleA = card.querySelectorAll('.team-title')[0]?.textContent || '';
-    const titleB = card.querySelectorAll('.team-title')[1]?.textContent || '';
-    const a = titleA, b = titleB;
-    const r = readRounds(card);
-    const key = matchKey(a, b);
-    const allEmpty = r.r1a === null && r.r1b === null && r.r2a === null && r.r2b === null;
-    if (allEmpty) delete scores[key];
-    else {
-      if (a < b) scores[key] = r;
-      else scores[key] = { r1a: r.r1b, r1b: r.r1a, r2a: r.r2b, r2b: r.r2a };
-    }
-    const s = getScore(a, b);
-    const mres = computeMatch(s);
-    let resultText = 'Ожидание';
-    if (mres.matchResult === 1) resultText = `Победа: ${a}`;
-    else if (mres.matchResult === -1) resultText = `Победа: ${b}`;
-    else if (mres.matchResult === 0) resultText = 'Ничья в матче';
-    else if (mres.partial) resultText = 'Заполнен 1 раунд из 2';
-    card.classList.toggle('played', mres.matchResult !== null);
-    const statusEl = card.querySelector('.match-status');
-    if (statusEl) statusEl.textContent = resultText;
-    renderStandings();
-    saveStateDebounced();
-  }
-
-  function handlePlayoffInput(card, key) {
-    const r = readRounds(card);
-    const allEmpty = r.r1a === null && r.r1b === null && r.r2a === null && r.r2b === null;
-    if (allEmpty) delete playoff[key]; else playoff[key] = r;
-    saveStateDebounced();
-    renderPlayoff();
-  }
-
+  // ====== ПЛЕЙ-ОФФ: показываем только после завершения кругового этапа ======
   function renderPlayoff() {
     playoffGrid.innerHTML = '';
     if (teamNames.length < MIN_TEAMS) {
       playoffGrid.innerHTML = `<div class="empty-message">${isAdmin ? 'Добавьте минимум 2 отряда' : 'Турнир ещё не начался'}</div>`;
       return;
     }
+
+    const roundRobinDone = isRoundRobinComplete(teamNames);
+    if (!roundRobinDone) {
+      playoffGrid.innerHTML = `<div class="playoff-wait">⏳ Плей-офф сформируется после завершения кругового этапа. Заполните оба раунда во всех матчах.</div>`;
+      return;
+    }
+
     const standings = calculateStandings(teamNames);
     const finalPair = standings.length >= 2 ? { teamA: standings[0].name, teamB: standings[1].name } : null;
     const thirdPair = standings.length >= 4 ? { teamA: standings[2].name, teamB: standings[3].name } : null;
@@ -731,7 +786,7 @@
     finalCard.className = 'playoff-card';
     finalCard.innerHTML = `
       <h4>🥇 Финал · 1-е место</h4>
-      ${finalPair ? renderSimpleMatchCard(finalPair, playoff.final, { title: 'Финал', isPlayoff: true, playoffKey: 'final' }) : '<div class="empty-message">Нужно минимум 2 отряда</div>'}
+      ${finalPair ? renderCompactCard(finalPair, playoff.final, { title: 'Финал', isPlayoff: true, playoffKey: 'final' }) : '<div class="empty-message">Нужно минимум 2 отряда</div>'}
     `;
     playoffGrid.appendChild(finalCard);
 
@@ -739,7 +794,7 @@
     thirdCard.className = 'playoff-card';
     thirdCard.innerHTML = `
       <h4>🥉 Матч за 3-е место</h4>
-      ${thirdPair ? renderSimpleMatchCard(thirdPair, playoff.third, { title: '3-е место', isPlayoff: true, playoffKey: 'third' }) : '<div class="empty-message">Нужно минимум 4 отряда</div>'}
+      ${thirdPair ? renderCompactCard(thirdPair, playoff.third, { title: '3-е место', isPlayoff: true, playoffKey: 'third' }) : '<div class="empty-message">Нужно минимум 4 отряда</div>'}
     `;
     playoffGrid.appendChild(thirdCard);
 
@@ -748,7 +803,18 @@
         input.addEventListener('input', () => {
           const card = input.closest('.match-card');
           const key = card.dataset.playoff;
-          if (key) handlePlayoffInput(card, key);
+          if (!key) return;
+          const get = (r) => {
+            const el = card.querySelector(`.score-input[data-round="${r}"]`);
+            if (!el || el.value === '') return null;
+            const n = parseInt(el.value, 10);
+            return isNaN(n) ? null : n;
+          };
+          const r = { r1a: get('r1a'), r1b: get('r1b'), r2a: get('r2a'), r2b: get('r2b') };
+          const allEmpty = r.r1a === null && r.r1b === null && r.r2a === null && r.r2b === null;
+          if (allEmpty) delete playoff[key]; else playoff[key] = r;
+          saveStateDebounced();
+          renderPlayoff();
         });
       });
     }
@@ -789,15 +855,15 @@
     let html = `
       <table class="standings-table">
         <thead>
-          <tr><th>#</th><th>Отряд</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Раунды</th><th>Р±</th><th>Очки</th></tr>
+          <tr><th>#</th><th>Отряд</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Р</th><th>±</th><th>О</th></tr>
         </thead>
         <tbody>${top.map((s, i) => renderRow(s, i)).join('')}</tbody>
       </table>
     `;
     if (rest.length > 0) {
       html += `
-        <div style="margin-top:0.8rem; color:#9ca98f; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.8px; padding-left:0.4rem;">Остальные отряды</div>
-        <table class="standings-table" style="margin-top:0.4rem;"><tbody>${rest.map((s, i) => renderRow(s, i + 6)).join('')}</tbody></table>
+        <div style="margin-top:0.6rem; color:#9ca98f; font-size:0.6rem; text-transform:uppercase; letter-spacing:0.6px; padding-left:0.3rem;">Остальные</div>
+        <table class="standings-table" style="margin-top:0.3rem;"><tbody>${rest.map((s, i) => renderRow(s, i + 6)).join('')}</tbody></table>
       `;
     }
     standingsContainer.innerHTML = html;
@@ -806,26 +872,26 @@
   function addTeam() {
     if (!isAdmin) return;
     const raw = newTeamNameInput.value.trim();
-    if (!raw) { showToast('Введите название отряда'); newTeamNameInput.focus(); return; }
-    if (teamNames.length >= MAX_TEAMS) { showToast(`Максимум ${MAX_TEAMS} отрядов`); return; }
-    if (teamNames.some(t => t.toLowerCase() === raw.toLowerCase())) { showToast('Такой отряд уже есть'); return; }
+    if (!raw) { showToast('Введите название'); newTeamNameInput.focus(); return; }
+    if (teamNames.length >= MAX_TEAMS) { showToast(`Максимум ${MAX_TEAMS}`); return; }
+    if (teamNames.some(t => t.toLowerCase() === raw.toLowerCase())) { showToast('Уже есть'); return; }
     teamNames.push(raw); newTeamNameInput.value = ''; saveState(); renderAll(); showToast('Отряд добавлен');
   }
 
   function clearTeams() {
     if (!isAdmin || !teamNames.length) return;
-    if (!confirm('Расформировать все отряды и очистить результаты?')) return;
+    if (!confirm('Очистить все отряды и результаты?')) return;
     teamNames = []; scores = {}; playoff = {}; saveState(); renderAll();
   }
 
   function randomize() {
     if (!isAdmin) return;
-    if (teamNames.length < MIN_TEAMS) { showToast(`Нужно минимум ${MIN_TEAMS} отряда`); return; }
+    if (teamNames.length < MIN_TEAMS) { showToast(`Нужно минимум ${MIN_TEAMS}`); return; }
     for (let i = teamNames.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [teamNames[i], teamNames[j]] = [teamNames[j], teamNames[i]];
     }
-    scores = {}; playoff = {}; saveState(); renderAll(); showToast('Жеребьёвка проведена');
+    scores = {}; playoff = {}; saveState(); renderAll(); showToast('Жребий');
   }
 
   function resetScores() {
@@ -835,11 +901,11 @@
 
   toggleAdminBtn.addEventListener('click', () => {
     if (!isAdmin) {
-      const pwd = prompt('Введите пароль администратора:');
+      const pwd = prompt('Пароль администратора:');
       if (pwd === null) return;
-      if (checkAdminPassword(pwd)) { setAdmin(true); showToast('Добро пожаловать, админ'); }
+      if (checkAdminPassword(pwd)) { setAdmin(true); showToast('Админ'); }
       else showToast('Неверный пароль');
-    } else { setAdmin(false); showToast('Вы вышли из админа'); }
+    } else { setAdmin(false); showToast('Вышли'); }
   });
 
   addTeamBtn.addEventListener('click', addTeam);
