@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0, viewport-fit=cover">
-  <title>Круговая система · места 1–6</title>
+  <title>Круговой турнир · места 1–6</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -74,46 +74,12 @@
       padding: 1.2rem 1.5rem;
     }
 
-    .select-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-      background: #0f1322;
-      border-radius: 2.5rem;
-      padding: 0.3rem 0.3rem 0.3rem 1.2rem;
-      border: 1px solid #2d3548;
-    }
-
-    .select-wrapper label {
-      font-weight: 600;
-      color: #94a3b8;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-    }
-
-    select {
-      background: #1e2538;
-      border: none;
-      border-radius: 2rem;
-      padding: 0.7rem 1.8rem 0.7rem 1.2rem;
-      color: #f1f5f9;
-      font-weight: 600;
-      font-size: 1rem;
-      outline: none;
-      cursor: pointer;
-      appearance: none;
-      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23facc15" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>');
-      background-repeat: no-repeat;
-      background-position: right 0.8rem center;
-    }
-
     .team-list-editor {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 0.7rem;
-      flex: 2;
+      flex: 1;
       min-width: 280px;
     }
 
@@ -127,7 +93,7 @@
       font-size: 0.95rem;
       outline: none;
       flex: 3;
-      min-width: 160px;
+      min-width: 180px;
       transition: 0.25s;
     }
 
@@ -180,6 +146,15 @@
       box-shadow: 0 12px 24px rgba(139, 92, 246, 0.6);
     }
 
+    .btn-danger {
+      background: transparent;
+      border: 2px solid #f87171;
+      color: #f87171;
+      box-shadow: none;
+    }
+
+    .btn-danger:hover { background: rgba(248, 113, 113, 0.1); }
+
     .teams-scroll {
       display: flex;
       flex-wrap: wrap;
@@ -188,29 +163,58 @@
       background: rgba(0, 0, 0, 0.25);
       border-radius: 2rem;
       padding: 0.8rem 1.2rem;
+      min-height: 60px;
+    }
+
+    .teams-empty {
+      color: #64748b;
+      font-style: italic;
+      font-size: 0.9rem;
+      padding: 0.3rem 0.5rem;
     }
 
     .team-chip {
       background: #1e2538;
       border: 1px solid #3b4256;
       border-radius: 2rem;
-      padding: 0.4rem 1rem 0.4rem 1.2rem;
+      padding: 0.4rem 0.6rem 0.4rem 1.2rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
       font-size: 0.9rem;
       font-weight: 500;
+      transition: 0.2s;
     }
 
-    .team-chip input {
-      background: transparent;
+    .team-chip .chip-name {
+      color: #f1f5f9;
+      max-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .team-chip .chip-index {
+      color: #94a3b8;
+      font-size: 0.8rem;
+      margin-right: 0.2rem;
+    }
+
+    .team-chip button {
+      background: none;
       border: none;
-      border-bottom: 1px dashed #64748b;
-      color: white;
-      font-weight: 500;
-      font-size: 0.9rem;
-      width: 100px;
-      outline: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 50%;
+      transition: 0.2s;
+      line-height: 1;
+    }
+
+    .team-chip button:hover {
+      color: #f87171;
+      background: rgba(248, 113, 113, 0.12);
     }
 
     /* Таблица матчей */
@@ -289,6 +293,7 @@
       align-items: center;
       justify-content: space-between;
       min-width: 0;
+      gap: 0.4rem;
     }
 
     .match-team span {
@@ -382,30 +387,14 @@
     .pos-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; box-shadow: 0 0 15px rgba(251, 191, 36, 0.6); }
     .pos-2 { background: linear-gradient(135deg, #e5e7eb, #9ca3af); color: #0f172a; box-shadow: 0 0 15px rgba(229, 231, 235, 0.5); }
     .pos-3 { background: linear-gradient(135deg, #fb923c, #ea580c); color: #0f172a; box-shadow: 0 0 15px rgba(251, 146, 60, 0.5); }
-    .pos-4 { background: rgba(255,255,255,0.08); color: #cbd5e1; }
-    .pos-5 { background: rgba(255,255,255,0.08); color: #cbd5e1; }
-    .pos-6 { background: rgba(255,255,255,0.08); color: #cbd5e1; }
-    .pos-other { background: rgba(255,255,255,0.05); color: #94a3b8; }
+    .pos-4, .pos-5, .pos-6, .pos-other { background: rgba(255,255,255,0.08); color: #cbd5e1; }
 
     .standings-table tr.top-1 td { border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.06); }
     .standings-table tr.top-2 td { border-color: rgba(229, 231, 235, 0.3); }
     .standings-table tr.top-3 td { border-color: rgba(251, 146, 60, 0.3); }
 
-    .team-cell-name {
-      font-weight: 600;
-      color: #f1f5f9;
-    }
-
-    .pts-cell {
-      font-weight: 800;
-      color: #facc15;
-      font-size: 1rem;
-    }
-
-    .medal {
-      font-size: 1rem;
-      margin-right: 0.3rem;
-    }
+    .team-cell-name { font-weight: 600; color: #f1f5f9; }
+    .pts-cell { font-weight: 800; color: #facc15; font-size: 1rem; }
 
     .empty-message {
       color: #64748b;
@@ -427,32 +416,17 @@
   <div class="header">
     <h1>
       🏆 КРУГОВОЙ ТУРНИР
-      <span class="badge" id="teamCountDisplay">6</span>
+      <span class="badge" id="teamCountDisplay">0</span>
     </h1>
   </div>
 
   <div class="controls-grid">
-    <div class="select-wrapper">
-      <label>⚙️ Команд</label>
-      <select id="teamCountSelect">
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-        <option value="6" selected>6</option>
-        <option value="7">7</option>
-        <option value="8">8</option>
-        <option value="9">9</option>
-        <option value="10">10</option>
-      </select>
-    </div>
-
     <div class="team-list-editor">
-      <input type="text" id="newTeamNameInput" placeholder="Название новой команды" maxlength="30" />
+      <input type="text" id="newTeamNameInput" placeholder="Введите название команды и нажмите «Добавить»" maxlength="30" />
       <button class="btn" id="addTeamBtn">➕ Добавить</button>
       <button class="btn btn-random" id="randomizeBtn">🎲 Случайный сброс</button>
-      <button class="btn btn-outline" id="resetDefaultBtn">🔄 По умолчанию</button>
-      <button class="btn" id="resetScoresBtn">🧹 Сбросить счёт</button>
+      <button class="btn btn-outline" id="resetScoresBtn">🧹 Сбросить счёт</button>
+      <button class="btn btn-danger" id="clearTeamsBtn">🗑 Очистить команды</button>
     </div>
   </div>
 
@@ -469,53 +443,36 @@
   </div>
 
   <div style="color:#7f8ea3; font-size:0.8rem; text-align:center;">
-    💡 Введите счёт в матчах — таблица и места обновятся автоматически. Победа = 3 очка, ничья = 1 очко.
+    💡 Добавьте от 2 до 10 команд. Введите счёт в матчах — таблица и места обновятся автоматически. Победа = 3 очка, ничья = 1 очко.
   </div>
 </div>
 
 <script>
   (function() {
     // ---------- СОСТОЯНИЕ ----------
+    const MIN_TEAMS = 2;
+    const MAX_TEAMS = 10;
+
     let teamNames = [];
-    let currentTeamCount = 6;
     let scores = new Map(); // "teamA|teamB" -> { a: number, b: number }
 
-    const teamCountSelect = document.getElementById('teamCountSelect');
     const teamCountDisplay = document.getElementById('teamCountDisplay');
     const newTeamNameInput = document.getElementById('newTeamNameInput');
     const addTeamBtn = document.getElementById('addTeamBtn');
     const randomizeBtn = document.getElementById('randomizeBtn');
-    const resetDefaultBtn = document.getElementById('resetDefaultBtn');
     const resetScoresBtn = document.getElementById('resetScoresBtn');
+    const clearTeamsBtn = document.getElementById('clearTeamsBtn');
     const teamChipsContainer = document.getElementById('teamChipsContainer');
     const matchesGrid = document.getElementById('matchesGrid');
     const standingsContainer = document.getElementById('standingsContainer');
 
     // ---------- УТИЛИТЫ ----------
-    function getDefaultNames(count) {
-      return Array.from({ length: count }, (_, i) => `Команда ${i + 1}`);
-    }
-
     function escapeHtml(text) {
       return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function syncTeamNamesToCount(newCount) {
-      const old = [...teamNames];
-      const defaults = getDefaultNames(newCount);
-      const updated = [];
-      for (let i = 0; i < newCount; i++) {
-        if (i < old.length && old[i] && old[i].trim() !== '') {
-          updated.push(old[i]);
-        } else {
-          updated.push(defaults[i]);
-        }
-      }
-      teamNames = updated;
-    }
-
     function updateCountDisplay() {
-      teamCountDisplay.textContent = currentTeamCount;
+      teamCountDisplay.textContent = teamNames.length;
     }
 
     function resetScores() {
@@ -523,30 +480,27 @@
     }
 
     function matchKey(a, b) {
-      // Нормализуем ключ: сортируем имена, чтобы "A|B" и "B|A" были одинаковыми
       return a < b ? `${a}|${b}` : `${b}|${a}`;
-    }
-
-    function getScore(a, b) {
-      const key = matchKey(a, b);
-      if (scores.has(key)) return scores.get(key);
-      return { a: '', b: '' };
     }
 
     function setScore(a, b, scoreA, scoreB) {
       const key = matchKey(a, b);
-      // Сохраняем в правильном порядке относительно a и b
       const va = parseInt(scoreA, 10);
       const vb = parseInt(scoreB, 10);
       if (isNaN(va) && isNaN(vb)) {
         scores.delete(key);
       } else {
-        scores.set(key, { a: isNaN(va) ? 0 : va, b: isNaN(vb) ? 0 : vb });
+        // Сохраняем в порядке a, b (как передано)
+        if (a < b) {
+          scores.set(key, { a: isNaN(va) ? 0 : va, b: isNaN(vb) ? 0 : vb });
+        } else {
+          scores.set(key, { a: isNaN(vb) ? 0 : vb, b: isNaN(va) ? 0 : va });
+        }
       }
       renderStandings();
     }
 
-    // ---------- ГЕНЕРАЦИЯ МАТЧЕЙ (круговая система) ----------
+    // ---------- ГЕНЕРАЦИЯ МАТЧЕЙ ----------
     function generateMatches(names) {
       const matches = [];
       const n = names.length;
@@ -573,7 +527,7 @@
           const key = matchKey(a, b);
           if (!scores.has(key)) continue;
           const s = scores.get(key);
-          // Определяем, кто реально "a" в сохранённом матче
+          // В scores хранится в порядке меньшего имени, поэтому сопоставляем
           let scoreA, scoreB;
           if (a < b) { scoreA = s.a; scoreB = s.b; }
           else { scoreA = s.b; scoreB = s.a; }
@@ -585,14 +539,11 @@
           sb.gf += scoreB; sb.ga += scoreA;
 
           if (scoreA > scoreB) {
-            sa.wins++; sb.losses++;
-            sa.pts += 3;
+            sa.wins++; sb.losses++; sa.pts += 3;
           } else if (scoreA < scoreB) {
-            sb.wins++; sa.losses++;
-            sb.pts += 3;
+            sb.wins++; sa.losses++; sb.pts += 3;
           } else {
-            sa.draws++; sb.draws++;
-            sa.pts += 1; sb.pts += 1;
+            sa.draws++; sb.draws++; sa.pts += 1; sb.pts += 1;
           }
         }
       }
@@ -600,7 +551,6 @@
       const list = Array.from(stats.values());
       list.forEach(s => { s.gd = s.gf - s.ga; });
 
-      // Сортировка: очки, разница мячей, забитые мячи, имя
       list.sort((x, y) => {
         if (y.pts !== x.pts) return y.pts - x.pts;
         if (y.gd !== x.gd) return y.gd - x.gd;
@@ -615,14 +565,16 @@
       const matches = generateMatches(teamNames);
       matchesGrid.innerHTML = '';
       if (matches.length === 0) {
-        matchesGrid.innerHTML = '<div class="empty-message">Добавьте команды для генерации матчей</div>';
+        const msg = teamNames.length < MIN_TEAMS
+          ? 'Добавьте минимум 2 команды, чтобы сгенерировать матчи'
+          : 'Нет матчей';
+        matchesGrid.innerHTML = `<div class="empty-message">${msg}</div>`;
         return;
       }
 
       matches.forEach(m => {
         const key = matchKey(m.teamA, m.teamB);
         const s = scores.has(key) ? scores.get(key) : null;
-        // Определяем сохранённые значения в правильном порядке относительно m.teamA / m.teamB
         let valA = '', valB = '';
         if (s) {
           if (m.teamA < m.teamB) { valA = s.a; valB = s.b; }
@@ -635,7 +587,7 @@
         card.innerHTML = `
           <div class="match-header">
             <span class="match-tour">Матч</span>
-            <span>${played ? '✅ Сыгран' : '⏳ Ожидает'}</span>
+            <span class="match-status">${played ? '✅ Сыгран' : '⏳ Ожидает'}</span>
           </div>
           <div class="match-row">
             <div class="match-team">
@@ -652,39 +604,34 @@
         matchesGrid.appendChild(card);
       });
 
-      // Обработчики ввода счёта
       matchesGrid.querySelectorAll('.score-input').forEach(input => {
         input.addEventListener('input', function() {
           const a = this.dataset.a;
           const b = this.dataset.b;
-          const side = this.dataset.side;
-          const inputA = matchesGrid.querySelector(`.score-input[data-a="${CSS.escape(a)}"][data-b="${CSS.escape(b)}"][data-side="a"]`);
-          const inputB = matchesGrid.querySelector(`.score-input[data-a="${CSS.escape(a)}"][data-b="${CSS.escape(b)}"][data-side="b"]`);
+          const card = this.closest('.match-card');
+          if (!card) return;
+          const inputA = card.querySelector('.score-input[data-side="a"]');
+          const inputB = card.querySelector('.score-input[data-side="b"]');
           if (!inputA || !inputB) return;
           const va = inputA.value;
           const vb = inputB.value;
           setScore(a, b, va, vb);
-          // Обновляем стиль карточки
-          const card = this.closest('.match-card');
-          if (card) {
-            const hasAny = va !== '' || vb !== '';
-            card.classList.toggle('played', hasAny);
-            const statusEl = card.querySelector('.match-header span:last-child');
-            if (statusEl) statusEl.textContent = hasAny ? '✅ Сыгран' : '⏳ Ожидает';
-          }
+          const hasAny = va !== '' || vb !== '';
+          card.classList.toggle('played', hasAny);
+          const statusEl = card.querySelector('.match-status');
+          if (statusEl) statusEl.textContent = hasAny ? '✅ Сыгран' : '⏳ Ожидает';
         });
       });
     }
 
     // ---------- РЕНДЕР ТАБЛИЦЫ ----------
     function renderStandings() {
-      const standings = calculateStandings(teamNames);
-      if (standings.length === 0) {
-        standingsContainer.innerHTML = '<div class="empty-message">Нет команд</div>';
+      if (teamNames.length < MIN_TEAMS) {
+        standingsContainer.innerHTML = `<div class="empty-message">Добавьте минимум ${MIN_TEAMS} команды</div>`;
         return;
       }
 
-      // Показываем места 1–6, остальных (если >6 команд) — в конце
+      const standings = calculateStandings(teamNames);
       const top = standings.slice(0, 6);
       const rest = standings.slice(6);
 
@@ -752,83 +699,79 @@
       standingsContainer.innerHTML = html;
     }
 
-    // ---------- ЧИПСЫ КОМАНД ----------
+    // ---------- РЕНДЕР ЧИПСОВ КОМАНД ----------
     function renderTeamChips() {
       teamChipsContainer.innerHTML = '';
-      if (!teamNames.length) return;
+      if (!teamNames.length) {
+        teamChipsContainer.innerHTML = '<div class="teams-empty">Команды ещё не добавлены. Введите название выше и нажмите «Добавить».</div>';
+        return;
+      }
       teamNames.forEach((name, index) => {
         const chip = document.createElement('div');
         chip.className = 'team-chip';
         chip.innerHTML = `
-          <span>${index + 1}.</span>
-          <input type="text" value="${escapeHtml(name)}" data-index="${index}" class="team-name-input" maxlength="30" />
+          <span class="chip-index">${index + 1}.</span>
+          <span class="chip-name">${escapeHtml(name)}</span>
+          <button class="delete-team-btn" data-index="${index}" title="Удалить команду">✕</button>
         `;
         teamChipsContainer.appendChild(chip);
       });
 
-      document.querySelectorAll('.team-name-input').forEach(input => {
-        input.addEventListener('input', function() {
+      teamChipsContainer.querySelectorAll('.delete-team-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
           const idx = parseInt(this.dataset.index, 10);
-          if (!isNaN(idx) && idx < teamNames.length) {
-            const oldName = teamNames[idx];
-            const newName = this.value.trim() === '' ? `Команда ${idx + 1}` : this.value.trim();
-            teamNames[idx] = newName;
-            // Пересобираем ключи scores: заменяем старое имя на новое
-            const newScores = new Map();
-            for (const [key, val] of scores.entries()) {
-              const [a, b] = key.split('|');
-              const na = a === oldName ? newName : a;
-              const nb = b === oldName ? newName : b;
-              newScores.set(matchKey(na, nb), val);
-            }
-            scores = newScores;
-            renderMatches();
-            renderStandings();
+          if (isNaN(idx) || idx < 0 || idx >= teamNames.length) return;
+          const removed = teamNames[idx];
+          teamNames.splice(idx, 1);
+          // Удаляем все матчи с этой командой
+          const newScores = new Map();
+          for (const [key, val] of scores.entries()) {
+            const [a, b] = key.split('|');
+            if (a === removed || b === removed) continue;
+            newScores.set(key, val);
           }
+          scores = newScores;
+          renderAll();
         });
       });
     }
 
     // ---------- ДЕЙСТВИЯ ----------
-    function onTeamCountChange() {
-      const newCount = parseInt(teamCountSelect.value, 10);
-      if (isNaN(newCount) || newCount < 2 || newCount > 10) return;
-      currentTeamCount = newCount;
-      syncTeamNamesToCount(currentTeamCount);
-      resetScores();
-      renderTeamChips();
-      renderMatches();
-      renderStandings();
-      updateCountDisplay();
-    }
-
     function addTeam() {
-      if (currentTeamCount >= 10) {
-        alert('Максимум 10 команд.');
+      const raw = newTeamNameInput.value.trim();
+      if (!raw) {
+        alert('Введите название команды.');
+        newTeamNameInput.focus();
         return;
       }
-      let name = newTeamNameInput.value.trim();
-      if (!name) name = `Команда ${currentTeamCount + 1}`;
-      teamNames.push(name);
-      currentTeamCount = teamNames.length;
-      teamCountSelect.value = currentTeamCount;
-      renderTeamChips();
-      renderMatches();
-      renderStandings();
-      updateCountDisplay();
+      if (teamNames.length >= MAX_TEAMS) {
+        alert(`Максимум ${MAX_TEAMS} команд.`);
+        return;
+      }
+      if (teamNames.some(t => t.toLowerCase() === raw.toLowerCase())) {
+        alert('Команда с таким названием уже есть.');
+        return;
+      }
+      teamNames.push(raw);
       newTeamNameInput.value = '';
+      newTeamNameInput.focus();
+      renderAll();
     }
 
-    function resetToDefault() {
-      teamNames = getDefaultNames(currentTeamCount);
+    function clearTeams() {
+      if (teamNames.length === 0) return;
+      if (!confirm('Удалить все команды и результаты?')) return;
+      teamNames = [];
       resetScores();
-      renderTeamChips();
-      renderMatches();
-      renderStandings();
+      renderAll();
     }
 
     function randomize() {
-      // Случайный сброс: перемешиваем названия команд и сбрасываем счёт
+      if (teamNames.length < MIN_TEAMS) {
+        alert(`Нужно минимум ${MIN_TEAMS} команды.`);
+        return;
+      }
+      // Перемешиваем порядок команд (жеребьёвка) и сбрасываем счёт
       const shuffled = [...teamNames];
       for (let i = shuffled.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -836,36 +779,30 @@
       }
       teamNames = shuffled;
       resetScores();
-      renderTeamChips();
-      renderMatches();
-      renderStandings();
+      renderAll();
     }
 
-    function initialize() {
-      currentTeamCount = 6;
-      teamCountSelect.value = '6';
-      teamNames = getDefaultNames(6);
-      resetScores();
-      renderTeamChips();
-      renderMatches();
-      renderStandings();
+    function renderAll() {
       updateCountDisplay();
+      renderTeamChips();
+      renderMatches();
+      renderStandings();
     }
 
-    teamCountSelect.addEventListener('change', onTeamCountChange);
     addTeamBtn.addEventListener('click', addTeam);
-    resetDefaultBtn.addEventListener('click', resetToDefault);
+    newTeamNameInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') addTeam();
+    });
     randomizeBtn.addEventListener('click', randomize);
     resetScoresBtn.addEventListener('click', () => {
       resetScores();
       renderMatches();
       renderStandings();
     });
-    newTeamNameInput.addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') addTeam();
-    });
+    clearTeamsBtn.addEventListener('click', clearTeams);
 
-    initialize();
+    // Стартовое состояние: пусто
+    renderAll();
   })();
 </script>
 </body>
