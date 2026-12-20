@@ -1,0 +1,17 @@
+{
+  "name": "CQBscorp — Страйкбол Сочи Пульс",
+  "short_name": "CQBscorp",
+  "description": "Турнирная сетка CQB · СК Скорпион",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0c0a",
+  "theme_color": "#eab308",
+  "lang": "ru",
+  "icons": [
+    { "src": "cqb.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "cqb.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "cqb.png", "sizes": "any", "type": "image/png", "purpose": "maskable" }
+  ]
+}
