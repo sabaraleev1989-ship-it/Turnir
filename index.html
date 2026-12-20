@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=2.0, viewport-fit=cover">
-  <title>Страйкбол Сочи Пульс · CQB 2×5 · СК Скорпион</title>
+  <title>CQBscorp · Страйкбол Сочи Пульс · СК Скорпион</title>
+
+  <!-- PWA -->
+  <meta name="theme-color" content="#eab308">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CQBscorp">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="application-name" content="CQBscorp">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="cqb.png">
+  <link rel="apple-touch-icon" href="cqb.png">
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -358,8 +370,8 @@
     <div class="brand">
       <div class="brand-logo">🎯</div>
       <div class="brand-text">
-        <h1>СТРАЙКБОЛ СОЧИ ПУЛЬС <span class="badge" id="teamCountDisplay">0</span></h1>
-        <div class="brand-sub">CQB · 2×5 · Круговой + плей-офф</div>
+        <h1>CQBscorp · СОЧИ ПУЛЬС <span class="badge" id="teamCountDisplay">0</span></h1>
+        <div class="brand-sub">Страйкбол · CQB · 2×5 · Круговой + плей-офф</div>
       </div>
     </div>
     <div class="status-group">
@@ -438,7 +450,7 @@
 
   <div class="footer">
     <div>💡 Вводим живых игроков: 1:3 → победа второй команды в раунде. Ничьи в раундах (2:2) не идут в «Р» и «±».</div>
-    <div class="footer-credit">🦂 Создатель приложения: <strong>СК «Скорпион»</strong></div>
+    <div class="footer-credit">🦂 Создатель приложения: <strong>СК «Скорпион»</strong> · CQBscorp</div>
   </div>
 </div>
 
@@ -449,6 +461,13 @@
   import {
     getDatabase, ref, onValue, set, onDisconnect, runTransaction
   } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // Регистрация service worker для PWA
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(err => console.warn('SW error:', err));
+    });
+  }
 
   const firebaseConfig = {
     apiKey: "AIzaSyDg-GuTNrQNSM6mdiK4mQ0GDi9AhF39qfU",
@@ -554,7 +573,7 @@
     } catch (e) {}
   }
 
-  // ====== ТАЙМЕР (ОДИН НА МАТЧ) ======
+  // ====== ТАЙМЕР ======
   function getTimer(key) { return timers[key] || null; }
   function ensureTimer(key) {
     if (!timers[key]) timers[key] = { secondsLeft: roundTimeSeconds, totalSeconds: roundTimeSeconds, running: false, endTime: 0 };
@@ -564,10 +583,8 @@
     if (!isAdmin) return;
     const t = ensureTimer(key);
     if (t.secondsLeft <= 0) t.secondsLeft = roundTimeSeconds;
-    t.running = true;
-    t.endTime = Date.now() + t.secondsLeft * 1000;
-    timers[key] = t;
-    saveState(); renderAll();
+    t.running = true; t.endTime = Date.now() + t.secondsLeft * 1000;
+    timers[key] = t; saveState(); renderAll();
   }
   function stopTimer(key) {
     if (!isAdmin) return;
@@ -641,13 +658,9 @@
     try {
       await runTransaction(ref(db, `tournaments/${ROOM_ID}`), (current) => {
         const base = current || {};
-        base.teams = teamNames;
-        base.scores = scores;
-        base.playoff = playoff;
-        base.timers = timers;
-        base.roundTimeSeconds = roundTimeSeconds;
-        base.updatedAt = Date.now();
-        base.viewers = base.viewers || {};
+        base.teams = teamNames; base.scores = scores; base.playoff = playoff;
+        base.timers = timers; base.roundTimeSeconds = roundTimeSeconds;
+        base.updatedAt = Date.now(); base.viewers = base.viewers || {};
         return base;
       });
     } catch (e) { console.error('Save error:', e); showToast('Не удалось сохранить'); }
@@ -688,9 +701,7 @@
     if (a === '' || b === '') return null;
     const va = Number(a), vb = Number(b);
     if (isNaN(va) || isNaN(vb)) return null;
-    if (va > vb) return 1;
-    if (va < vb) return -1;
-    return 0;
+    return va > vb ? 1 : va < vb ? -1 : 0;
   }
 
   function computeMatch(s) {
@@ -752,7 +763,6 @@
     return list;
   }
 
-  // ====== ТИК ТАЙМЕРОВ ======
   function startLocalTimerTick() {
     if (localTimerInterval) return;
     localTimerInterval = setInterval(() => {
@@ -766,9 +776,7 @@
             finishedTimers.add(key);
             playSignal();
             if (isAdmin) {
-              t.secondsLeft = roundTimeSeconds;
-              t.running = false;
-              t.endTime = 0;
+              t.secondsLeft = roundTimeSeconds; t.running = false; t.endTime = 0;
               finishedTimers.delete(key);
               saveStateDebounced();
             }
@@ -795,7 +803,6 @@
     });
   }
 
-  // ====== РЕНДЕР ======
   function renderAll() {
     teamCountDisplay.textContent = teamNames.length;
     renderTeamChips();
@@ -984,8 +991,7 @@
       input.addEventListener('input', () => {
         const card = input.closest('.match-card');
         if (!card) return;
-        const a = card.dataset.a;
-        const b = card.dataset.b;
+        const a = card.dataset.a, b = card.dataset.b;
         if (!a || !b) return;
         const get = (r) => {
           const el = card.querySelector(`.score-input[data-round="${r}"]`);
@@ -998,8 +1004,7 @@
         if (isPlayoff) {
           const key = card.dataset.playoff;
           if (allEmpty) delete playoff[key]; else playoff[key] = r;
-          saveStateDebounced();
-          renderPlayoff();
+          saveStateDebounced(); renderPlayoff();
         } else {
           const key = matchKey(a, b);
           if (allEmpty) delete scores[key];
@@ -1007,9 +1012,7 @@
             if (a < b) scores[key] = r;
             else scores[key] = { r1a: r.r1b, r1b: r.r1a, r2a: r.r2b, r2b: r.r2a };
           }
-          renderMatches();
-          renderStandings();
-          renderPlayoff();
+          renderMatches(); renderStandings(); renderPlayoff();
           saveStateDebounced();
         }
       });
@@ -1062,8 +1065,7 @@
           const r = { r1a: get('r1a'), r1b: get('r1b'), r2a: get('r2a'), r2b: get('r2b') };
           const allEmpty = r.r1a === null && r.r1b === null && r.r2a === null && r.r2b === null;
           if (allEmpty) delete playoff[key]; else playoff[key] = r;
-          saveStateDebounced();
-          renderPlayoff();
+          saveStateDebounced(); renderPlayoff();
         });
       });
     }
